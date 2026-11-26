@@ -10,15 +10,15 @@ import java.util.function.UnaryOperator;
  * Open/Closed: adding a new factor = one new decorator class + one constant here.
  * Nothing in the use case, controller, presenter or view has to change.
  */
-public enum StatFactor {;
-//  POINT_DIFFERENTIAL("Point differential", yada yada),
-//  FIELD_GOAL_PCT("Field goal %", yada yada),
-//  THREE_POINT_PCT("3-point %", yada yada),
-//  REBOUNDS("Rebounds", yada yada),
-//  TURNOVERS("Turnovers", yada yada),
-//  ASSISTS("Assists", yada yada),
-//  DEFENSE("Steals + blocks", yada yada),
-//  HOME_COURT("Home-court advantage", yada yada);
+public enum StatFactor {
+  POINT_DIFFERENTIAL("Point differential", PointDifferentialDecorator::new),
+  FIELD_GOAL_PCT("Field goal %", FieldGoalDecorator::new),
+  THREE_POINT_PCT("3-point %", ThreePointDecorator::new),
+  REBOUNDS("Rebounds", ReboundDecorator::new),
+  TURNOVERS("Turnovers", TurnoverDecorator::new),
+  ASSISTS("Assists", AssistDecorator::new),
+  DEFENSE("Steals + blocks", DefenseDecorator::new),
+  HOME_COURT("Home-court advantage", HomeCourtDecorator::new);
 
   private final String label;
   private final UnaryOperator<MatchupModel> decorator;

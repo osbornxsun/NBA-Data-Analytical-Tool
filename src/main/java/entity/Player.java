@@ -19,14 +19,6 @@ public class Player {
         return id;
     }
 
-    public String getFirstName() {
-        return firstName;
-    }
-
-    public String getLastName() {
-        return lastName;
-    }
-
     /**
      * Returns "First Last", or whichever part is present.
      *
@@ -34,10 +26,5 @@ public class Player {
      */
     public String getFullName() {
         return (firstName + " " + lastName).trim();
-    }
-
-    @Override
-    public String toString() {
-        return getFullName();
     }
 }

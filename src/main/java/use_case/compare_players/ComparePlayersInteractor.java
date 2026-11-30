@@ -104,10 +104,10 @@ public class ComparePlayersInteractor implements ComparePlayersInputBoundary {
     private PlayerSeasonAverages loadAverages(Player player, int season)
             throws DataAccessException, LookupFailedException {
         List<PlayerGameStats> games = dataAccess.getSeasonGameStats(player.getId(), season);
-        PlayerSeasonAverages averages = PlayerSeasonAverages.fromGames(player, season, games);
+        PlayerSeasonAverages averages = PlayerSeasonAverages.fromGames(player, games);
         if (averages.getGamesPlayed() == 0) {
             throw new LookupFailedException(player.getFullName() + " did not play in the "
-                    + seasonLabel(season) + " season.");
+                    + season + " season.");
         }
         return averages;
     }
@@ -163,10 +163,6 @@ public class ComparePlayersInteractor implements ComparePlayersInputBoundary {
         return noAccents.toLowerCase(Locale.ROOT)
                 .replaceAll("[^a-z0-9]+", " ")
                 .trim();
-    }
-
-    private static String seasonLabel(int season) {
-        return season + "-" + String.format("%02d", (season + 1) % 100);
     }
 
     private static boolean isBlank(String s) {

@@ -14,13 +14,11 @@ import java.util.Map;
 public class PlayerSeasonAverages {
 
     private final Player player;
-    private final int season;
     private final String teamName;
     private final Map<Stat, Double> values;
 
-    private PlayerSeasonAverages(Player player, int season, String teamName, Map<Stat, Double> values) {
+    private PlayerSeasonAverages(Player player, String teamName, Map<Stat, Double> values) {
         this.player = player;
-        this.season = season;
         this.teamName = teamName;
         this.values = values;
     }
@@ -29,11 +27,10 @@ public class PlayerSeasonAverages {
      * Builds season averages from a player's game lines.
      *
      * @param player the player
-     * @param season the season start year, e.g. 2024 for 2024-25
-     * @param games  the player's game lines, oldest first (games not played are ignored)
+     * @param games  the player's game lines for one season, oldest first (games not played are ignored)
      * @return the season averages; games played is 0 if no game was played
      */
-    public static PlayerSeasonAverages fromGames(Player player, int season, List<PlayerGameStats> games) {
+    public static PlayerSeasonAverages fromGames(Player player, List<PlayerGameStats> games) {
         Map<Stat, Double> values = new EnumMap<>(Stat.class);
 
         Totals minutes = new Totals();
@@ -87,12 +84,10 @@ public class PlayerSeasonAverages {
         values.put(Stat.THREE_POINT_PERCENT, percent(tpm, tpa));
         values.put(Stat.FREE_THROW_PERCENT, percent(ftm, fta));
 
-        return new PlayerSeasonAverages(player, season, teamName, values);
+        return new PlayerSeasonAverages(player, teamName, values);
     }
 
     public Player getPlayer() { return player; }
-
-    public int getSeason() { return season; }
 
     /**
      * Returns the team the player most recently played for this season, or null.

@@ -72,7 +72,6 @@ public class ComparePlayersPresenter implements ComparePlayersOutputBoundary {
 
     static String label(Stat stat) {
         switch (stat) {
-            case GAMES_PLAYED: return "Games Played";
             case MINUTES: return "Minutes";
             case POINTS: return "Points";
             case REBOUNDS: return "Rebounds";

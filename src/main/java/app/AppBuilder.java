@@ -32,7 +32,12 @@ import use_case.predict_match.PredictMatchInteractor;
 import use_case.predict_match.PredictMatchOutputBoundary;
 import view.PredictMatchView;
 
-// ===== Use case 3..5: add your imports here, in your own block =====
+// ===== Use case 5: Match Statistics =====
+import interface_adapter.match_statistics.MatchStatisticsController;
+import interface_adapter.match_statistics.MatchStatisticsPresenter;
+import interface_adapter.match_statistics.MatchStatisticsViewModel;
+import use_case.match_statistics.MatchStatisticsInteractor;
+import view.MatchStatisticsView;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
@@ -103,9 +108,9 @@ public class AppBuilder {
     // private UseCase4ViewModel useCase4ViewModel;
     // private UseCase4View useCase4View;
 
-    // Use case 5: <name> (<owner>)
-    // private UseCase5ViewModel useCase5ViewModel;
-    // private UseCase5View useCase5View;
+    // Use case 5: Match Statistics
+    private MatchStatisticsViewModel matchStatisticsViewModel;
+    private MatchStatisticsView matchStatisticsView;
 
     public AppBuilder() {
         cardPanel.setLayout(cardLayout);
@@ -170,12 +175,12 @@ public class AppBuilder {
     }
 
     /** Use case 5 view. */
-    public AppBuilder addUseCase5View() {
-        // useCase5ViewModel = new UseCase5ViewModel();
-        // useCase5View = new UseCase5View(useCase5ViewModel);
-        // cardPanel.add(new PageWithBackButton(useCase5View, navigationController),
-        //         UseCase5ViewModel.VIEW_NAME);
-        // homeView.addNavigationButton("<Use case 5 name>", UseCase5ViewModel.VIEW_NAME);
+    public AppBuilder addMatchStatisticsView() {
+        matchStatisticsViewModel = new MatchStatisticsViewModel();
+        matchStatisticsView = new MatchStatisticsView(matchStatisticsViewModel);
+        cardPanel.add(new PageWithBackButton(matchStatisticsView, navigationController),
+                MatchStatisticsViewModel.VIEW_NAME);
+        homeView.addNavigationButton("Match Statistics", MatchStatisticsViewModel.VIEW_NAME);
         return this;
     }
 
@@ -196,28 +201,28 @@ public class AppBuilder {
 
     /** Use case 2: Predict Match Outcome view (Shivanshu). */
     public AppBuilder addPredictMatchUseCase() {
-        // final UseCase2OutputBoundary useCase2OutputBoundary =
-        //         new UseCase2Presenter(viewManagerModel, useCase2ViewModel);
-        // final UseCase2InputBoundary useCase2Interactor =
-        //         new UseCase2Interactor(nbaDataAccessObject, useCase2OutputBoundary);
-        //
-        // final UseCase2Controller useCase2Controller = new UseCase2Controller(useCase2Interactor);
-        // useCase2View.setUseCase2Controller(useCase2Controller);
-        return this;
-    }
-
-    /** Use case 3. */
-    public AppBuilder addUseCase3UseCase() {
         // No viewManagerModel: this presenter never switches screens.
         final PredictMatchOutputBoundary predictMatchOutputBoundary =
-          new PredictMatchPresenter(predictMatchViewModel);
+                new PredictMatchPresenter(predictMatchViewModel);
         final PredictMatchInputBoundary predictMatchInteractor = new PredictMatchInteractor(
-          nbaDataAccessObject, predictionHistoryDataAccessObject, predictMatchOutputBoundary);
+                nbaDataAccessObject, predictionHistoryDataAccessObject, predictMatchOutputBoundary);
 
         final PredictMatchController predictMatchController = new PredictMatchController(predictMatchInteractor);
         predictMatchView.setController(predictMatchController);
         // Show predictions saved in earlier runs as soon as the page opens.
         predictMatchController.loadHistory();
+        return this;
+    }
+
+    /** Use case 3. */
+    public AppBuilder addUseCase3UseCase() {
+        // final UseCase3OutputBoundary useCase3OutputBoundary =
+        //         new UseCase3Presenter(viewManagerModel, useCase3ViewModel);
+        // final UseCase3InputBoundary useCase2Interactor =
+        //         new UseCase3Interactor(nbaDataAccessObject, useCase3OutputBoundary);
+        //
+        // final UseCase3Controller useCase3Controller = new UseCase3Controller(useCase2Interactor);
+        // useCase3View.setUseCase3Controller(useCase3Controller);
         return this;
     }
 
@@ -234,14 +239,10 @@ public class AppBuilder {
     }
 
     /** Use case 5. */
-    public AppBuilder addUseCase5UseCase() {
-        // final UseCase5OutputBoundary useCase5OutputBoundary =
-        //         new UseCase5Presenter(viewManagerModel, useCase5ViewModel);
-        // final UseCase5InputBoundary useCase5Interactor =
-        //         new UseCase5Interactor(nbaDataAccessObject, useCase5OutputBoundary);
-        //
-        // final UseCase5Controller useCase5Controller = new UseCase5Controller(useCase5Interactor);
-        // useCase5View.setUseCase5Controller(useCase5Controller);
+    public AppBuilder addMatchStatisticsUseCase() {
+        MatchStatisticsPresenter presenter = new MatchStatisticsPresenter(matchStatisticsViewModel);
+        MatchStatisticsInteractor interactor = new MatchStatisticsInteractor(nbaDataAccessObject, presenter);
+        matchStatisticsView.setController(new MatchStatisticsController(interactor));
         return this;
     }
 

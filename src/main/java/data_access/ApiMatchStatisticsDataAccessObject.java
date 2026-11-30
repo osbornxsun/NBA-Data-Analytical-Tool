@@ -8,11 +8,7 @@ import org.json.JSONObject;
 import use_case.match_statistics.MatchStatisticsDataAccessInterface;
 
 import java.io.IOException;
-import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
-import java.time.Duration;
+import use_case.DataAccessException;
 import java.time.OffsetDateTime;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
@@ -24,72 +20,32 @@ import java.util.Optional;
 public final class ApiMatchStatisticsDataAccessObject
         implements MatchStatisticsDataAccessInterface {
 
-    private static final String GAMES_URL = "https://v2.nba.api-sports.io/games";
-    private static final Duration TIMEOUT = Duration.ofSeconds(15);
+    private final ApiGateway api;
 
-    private final String apiKey;
-    private final HttpClient client;
-
-    public ApiMatchStatisticsDataAccessObject(String apiKey) {
-        if (apiKey == null || apiKey.isBlank()) {
-            throw new IllegalArgumentException("An API-Sports key is required.");
-        }
-        this.apiKey = apiKey;
-        this.client = HttpClient.newBuilder()
-                .connectTimeout(TIMEOUT)
-                .build();
+    public ApiMatchStatisticsDataAccessObject(ApiGateway api) {
+        this.api = api;
     }
 
     @Override
     public List<Game> getGamesForTeam(int teamId, int season) throws IOException {
-        URI uri = URI.create(GAMES_URL + "?team=" + teamId
-                + "&season=" + season + "&league=standard");
-
-        return parseGames(fetch(uri));
+        return parseGames(fetch("/games?team=" + teamId + "&season=" + season + "&league=standard"));
     }
 
     @Override
     public Optional<BoxScore> getBoxScore(int gameId) throws IOException {
-        JSONArray games = fetch(URI.create(GAMES_URL + "?id=" + gameId));
+        JSONArray games = fetch("/games?id=" + gameId);
         if (games.isEmpty()) {
             return Optional.empty();
         }
-        JSONArray statistics = fetch(URI.create(GAMES_URL + "/statistics?id=" + gameId));
+        JSONArray statistics = fetch("/games/statistics?id=" + gameId);
         return parseBoxScore(gameId, games, statistics);
     }
 
-    private JSONArray fetch(URI uri) throws IOException {
-        HttpRequest request = HttpRequest.newBuilder(uri)
-                .timeout(TIMEOUT)
-                .header("x-apisports-key", apiKey)
-                .GET()
-                .build();
-
-        HttpResponse<String> response;
+    private JSONArray fetch(String path) throws IOException {
         try {
-            response = client.send(request, HttpResponse.BodyHandlers.ofString());
-        } catch (InterruptedException exception) {
-            Thread.currentThread().interrupt();
-            throw new IOException("The game lookup was interrupted.", exception);
-        }
-
-        if (response.statusCode() != 200) {
-            throw new IOException("Game lookup returned HTTP " + response.statusCode());
-        }
-
-
-        try {
-            JSONObject result = new JSONObject(response.body());
-            Object errors = result.get("errors");
-            boolean noErrors = (errors instanceof JSONArray array && array.isEmpty())
-                    || (errors instanceof JSONObject object && object.isEmpty());
-            if (!noErrors) {
-                throw new IOException("API-Sports reported an error during game lookup.");
-            }
-
-            return result.getJSONArray("response");
-        } catch (JSONException exception) {
-            throw new IOException("Could not read the NBA response.", exception);
+            return api.get(path);
+        } catch (DataAccessException | JSONException exception) {
+            throw new IOException("Could not load NBA game data.", exception);
         }
     }
 
@@ -155,6 +111,7 @@ public final class ApiMatchStatisticsDataAccessObject
             }
             return games;
         } catch (JSONException | DateTimeParseException exception) {
+            System.err.println("Match Statistics game list could not be parsed: " + exception.getClass().getSimpleName());
             throw new IOException("Could not read the NBA game data.", exception);
         }
     }

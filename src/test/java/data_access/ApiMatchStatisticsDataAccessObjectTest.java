@@ -17,6 +17,24 @@ class ApiMatchStatisticsDataAccessObjectTest {
     }
 
     @Test
+    void sharedDaoUsesSelectedTeamSeasonAndGameId() throws IOException {
+        var games = fixture("game");
+        games.getJSONObject(0)
+                .put("date", new org.json.JSONObject().put("start", "2024-11-01T00:00:00Z"))
+                .put("status", new org.json.JSONObject().put("long", "Finished"));
+        var statistics = fixture("away-first");
+        var dao = new ApiTeamDataAccessObject(path -> switch (path) {
+            case "/games?team=17&season=2024&league=standard", "/games?id=50" -> games;
+            case "/games/statistics?id=50" -> statistics;
+            default -> throw new AssertionError("Unexpected API path " + path);
+        });
+
+        var game = dao.getGamesForTeam(17, 2024).get(0);
+        assertTrue(game.isCompleted());
+        assertEquals(105, dao.getBoxScore(game.id()).orElseThrow().away().finalScore());
+    }
+
+    @Test
     void joinsAwayFirstByIdAndIncludesOvertime() throws IOException {
         var score = ApiMatchStatisticsDataAccessObject.parseBoxScore(50, fixture("game"),
                 fixture("away-first")).orElseThrow();

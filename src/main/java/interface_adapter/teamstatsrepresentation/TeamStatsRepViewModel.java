@@ -6,9 +6,8 @@ import java.util.List;
 
 public class TeamStatsRepViewModel {
 
-    public static final String TITLE_LABEL = "Team Season Stats";
-    public static final String[] TABLE_COLUMNS = {"Stat", "Value"};
-    public static final String EXIT_BUTTON_LABEL = "Exit";
+    public static final String TITLE_LABEL = "Team Season Statistics";
+    public static final String[] TABLE_COLUMNS = {"Statistic", "Value"};
 
     public static final String VIEW_NAME = "team stats";
 

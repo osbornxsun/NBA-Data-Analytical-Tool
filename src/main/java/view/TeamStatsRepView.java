@@ -13,13 +13,11 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
-import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableModel;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.FlowLayout;
 import java.awt.Font;
-import java.awt.Window;
 
 /**
  * The View for the Team Stats Representation use case.
@@ -36,7 +34,7 @@ public class TeamStatsRepView extends JPanel implements TeamStatsRepViewModelLis
 
     private final JTextField teamNameField = new JTextField(15);
     private final JTextField seasonField = new JTextField(6);
-    private final JButton searchButton = new JButton("Show Stats");
+    private final JButton searchButton = new JButton("Show Statistics");
 
     private final JLabel titleLabel = new JLabel(TeamStatsRepViewModel.TITLE_LABEL);
     private final JLabel errorLabel = new JLabel(" ");
@@ -50,7 +48,6 @@ public class TeamStatsRepView extends JPanel implements TeamStatsRepViewModelLis
             };
     private final JTable statsTable = new JTable(tableModel);
 
-    private final JButton exitButton = new JButton(TeamStatsRepViewModel.EXIT_BUTTON_LABEL);
 
     /**
      * Creates the view and registers it as a listener on the view model.
@@ -71,7 +68,7 @@ public class TeamStatsRepView extends JPanel implements TeamStatsRepViewModelLis
         searchButton.addActionListener(e -> onSearch());
         teamNameField.addActionListener(e -> onSearch());
         seasonField.addActionListener(e -> onSearch());
-        exitButton.addActionListener(e -> onExit());
+
     }
 
     private JPanel buildTopPanel() {
@@ -97,9 +94,7 @@ public class TeamStatsRepView extends JPanel implements TeamStatsRepViewModelLis
     }
 
     private JPanel buildBottomPanel() {
-        JPanel bottom = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        bottom.add(exitButton);
-        return bottom;
+        return new JPanel(new FlowLayout(FlowLayout.RIGHT));
     }
 
     /** Reads the inputs and passes them to the controller. */
@@ -123,13 +118,6 @@ public class TeamStatsRepView extends JPanel implements TeamStatsRepViewModelLis
         controller.execute(teamName, season);
     }
 
-    /** Closes the window this view is in. */
-    private void onExit() {
-        Window window = SwingUtilities.getWindowAncestor(this);
-        if (window != null) {
-            window.dispose();
-        }
-    }
 
     /**
      * Redraws the view from the current state.

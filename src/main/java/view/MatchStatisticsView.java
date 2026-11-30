@@ -24,7 +24,40 @@ import java.util.concurrent.ExecutionException;
 public final class MatchStatisticsView extends JPanel {
     private static final int GAME_ID_COLUMN = 3;
 
-    private final MatchStatisticsController controller;
+    // API-NBA v2 /teams?league=standard, restricted to NBA franchises.
+    private static final Map<String, Integer> TEAM_IDS = Map.ofEntries(
+            Map.entry("Atlanta Hawks", 1),
+            Map.entry("Boston Celtics", 2),
+            Map.entry("Brooklyn Nets", 4),
+            Map.entry("Charlotte Hornets", 5),
+            Map.entry("Chicago Bulls", 6),
+            Map.entry("Cleveland Cavaliers", 7),
+            Map.entry("Dallas Mavericks", 8),
+            Map.entry("Denver Nuggets", 9),
+            Map.entry("Detroit Pistons", 10),
+            Map.entry("Golden State Warriors", 11),
+            Map.entry("Houston Rockets", 14),
+            Map.entry("Indiana Pacers", 15),
+            Map.entry("LA Clippers", 16),
+            Map.entry("Los Angeles Lakers", 17),
+            Map.entry("Memphis Grizzlies", 19),
+            Map.entry("Miami Heat", 20),
+            Map.entry("Milwaukee Bucks", 21),
+            Map.entry("Minnesota Timberwolves", 22),
+            Map.entry("New Orleans Pelicans", 23),
+            Map.entry("New York Knicks", 24),
+            Map.entry("Oklahoma City Thunder", 25),
+            Map.entry("Orlando Magic", 26),
+            Map.entry("Philadelphia 76ers", 27),
+            Map.entry("Phoenix Suns", 28),
+            Map.entry("Portland Trail Blazers", 29),
+            Map.entry("Sacramento Kings", 30),
+            Map.entry("San Antonio Spurs", 31),
+            Map.entry("Toronto Raptors", 38),
+            Map.entry("Utah Jazz", 40),
+            Map.entry("Washington Wizards", 41));
+
+    private MatchStatisticsController controller;
     private final MatchStatisticsViewModel viewModel;
     private final Map<String, Integer> teamIds;
 
@@ -42,12 +75,21 @@ public final class MatchStatisticsView extends JPanel {
         }
     };
 
+    public MatchStatisticsView(MatchStatisticsViewModel viewModel) {
+        this(viewModel, TEAM_IDS, new Integer[]{2024, 2023, 2022});
+    }
+
     public MatchStatisticsView(MatchStatisticsController controller,
                                MatchStatisticsViewModel viewModel,
                                Map<String, Integer> teamIds,
                                Integer[] seasons) {
+        this(viewModel, teamIds, seasons);
+        setController(controller);
+    }
+
+    private MatchStatisticsView(MatchStatisticsViewModel viewModel, Map<String, Integer> teamIds,
+                                Integer[] seasons) {
         super(new BorderLayout(8, 8));
-        this.controller = controller;
         this.viewModel = viewModel;
         this.teamIds = Map.copyOf(teamIds);
 
@@ -95,7 +137,7 @@ public final class MatchStatisticsView extends JPanel {
         add(details, BorderLayout.SOUTH);
 
         findButton.addActionListener(event -> findGames());
-        findButton.setEnabled(teamBox.getItemCount() > 0 && seasonBox.getItemCount() > 0);
+        findButton.setEnabled(false);
 
         // The presenter can update the ViewModel from the lookup worker.
         viewModel.addPropertyChangeListener(event -> {
@@ -108,6 +150,11 @@ public final class MatchStatisticsView extends JPanel {
             }
         });
         refresh();
+    }
+
+    public void setController(MatchStatisticsController controller) {
+        this.controller = java.util.Objects.requireNonNull(controller);
+        findButton.setEnabled(teamBox.getItemCount() > 0 && seasonBox.getItemCount() > 0);
     }
 
     private void findGames() {

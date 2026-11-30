@@ -13,13 +13,13 @@ public class Main {
                 .addPredictMatchView()
                 .addUseCase3View()
                 .addUseCase4View()
-                .addUseCase5View()
+                .addMatchStatisticsView()
                 // 2) then all use cases
                 .addTeamStatsRepUseCase()
                 .addPredictMatchUseCase()
                 .addUseCase3UseCase()
                 .addUseCase4UseCase()
-                .addUseCase5UseCase()
+                .addMatchStatisticsUseCase()
                 .build();
 
         application.pack();

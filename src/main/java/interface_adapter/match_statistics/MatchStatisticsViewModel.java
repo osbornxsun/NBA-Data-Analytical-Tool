@@ -10,6 +10,7 @@ import entity.BoxScore;
 
 /** Holds the rows and message displayed by the Match Statistics view. */
 public final class MatchStatisticsViewModel {
+    public static final String VIEW_NAME = "match statistics";
     private final PropertyChangeSupport changes = new PropertyChangeSupport(this);
     private List<CompletedGameOutputData> games = List.of();
     private Optional<BoxScore> boxScore = Optional.empty();

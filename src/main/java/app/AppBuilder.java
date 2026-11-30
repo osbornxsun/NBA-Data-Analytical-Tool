@@ -4,6 +4,10 @@ package app;
 import data_access.ApiClient;
 import data_access.ApiTeamDataAccessObject;
 import interface_adapter.ViewManagerModel;
+import interface_adapter.home.HomeViewModel;
+import interface_adapter.navigation.NavigationController;
+import view.HomeView;
+import view.PageWithBackButton;
 import view.ViewManager;
 
 // ===== Use case 1: Team Stats Representation (Osborn) =====
@@ -27,11 +31,13 @@ import java.awt.CardLayout;
  *
  * TEAM RULES
  *  1. Each use case owns its own fields + addXView() + addXUseCase(). Edit only your block.
- *  2. Main calls ALL addXView() BEFORE any addXUseCase().
- *  3. Use the shared viewManagerModel and the shared nbaDataAccessObject. Never create another.
- *     The DAO implements each use case's DataAccessInterface.
- *  4. Each ViewModel has a public static final String VIEW_NAME (like LoginViewModel.VIEW_NAME).
- *  5. Use cases 2-5 are commented out so main compiles. Uncomment yours when your classes are merged.
+ *  2. Main calls addHomeView() FIRST, then ALL addXView(), then ALL addXUseCase().
+ *  3. Each addXView() wraps its view in PageWithBackButton (adds "Back to Home") and
+ *     adds its own home-page button with homeView.addNavigationButton(...).
+ *  4. Use the shared viewManagerModel, navigationController and nbaDataAccessObject.
+ *     Never create another. The DAO implements each use case's DataAccessInterface.
+ *  5. Each ViewModel has a public static final String VIEW_NAME (like LoginViewModel.VIEW_NAME).
+ *  6. Use cases 2-5 are commented out so main compiles. Uncomment yours when your classes are merged.
  */
 public class AppBuilder {
     private final JPanel cardPanel = new JPanel();
@@ -39,13 +45,21 @@ public class AppBuilder {
 
     // ===================== SHARED =====================
     // ONE ViewManagerModel for the whole app. Pass it ONLY to Presenters that switch screens.
-    final ViewManagerModel viewManagerModel = new ViewManagerModel();
+    private final ViewManagerModel viewManagerModel = new ViewManagerModel();
     // Listens to viewManagerModel and flips the CardLayout to the active view.
-    ViewManager viewManager = new ViewManager(cardPanel, cardLayout, viewManagerModel);
+    private final ViewManager viewManager = new ViewManager(cardPanel, cardLayout, viewManagerModel);
+    // ONE NavigationController for switching screens (home page buttons + every "Back" button).
+    private final NavigationController navigationController = new NavigationController(viewManagerModel);
 
+    // ONE API client (key from the API_SPORTS_KEY environment variable; never hard-code it).
+    private final ApiClient apiClient = new ApiClient(System.getenv("API_SPORTS_KEY"));
     // ONE DAO for the NBA API, shared by all five use cases.
-    ApiClient apiClient = new ApiClient(System.getenv("API_SPORTS_KEY"));
-    final ApiTeamDataAccessObject nbaDataAccessObject = new ApiTeamDataAccessObject(apiClient);
+    // Declared as the concrete class on purpose: each Interactor only sees its own interface.
+    private final ApiTeamDataAccessObject nbaDataAccessObject = new ApiTeamDataAccessObject(apiClient);
+
+    // ===================== HOME PAGE =====================
+    private HomeViewModel homeViewModel;
+    private HomeView homeView;
 
     // ===================== FIELDS (one block per use case) =====================
     // Use case 1: Team Stats Representation (Osborn)
@@ -74,11 +88,23 @@ public class AppBuilder {
 
     // ===================== VIEWS =====================
 
+    /** Home page with one button per use case. Call this FIRST in Main. */
+    public AppBuilder addHomeView() {
+        homeViewModel = new HomeViewModel();
+        homeView = new HomeView(homeViewModel);
+        homeView.setNavigationController(navigationController);
+        cardPanel.add(homeView, HomeViewModel.VIEW_NAME);
+        return this;
+    }
+
     /** Use case 1: Team Stats Representation view (Osborn). */
     public AppBuilder addTeamStatsRepView() {
         teamStatsRepViewModel = new TeamStatsRepViewModel();
         teamStatsRepView = new TeamStatsRepView(teamStatsRepViewModel);
-        cardPanel.add(teamStatsRepView, TeamStatsRepViewModel.VIEW_NAME);
+        // Wrapped so the page gets a "Back to Home" button underneath it.
+        cardPanel.add(new PageWithBackButton(teamStatsRepView, navigationController),
+                TeamStatsRepViewModel.VIEW_NAME);
+        homeView.addNavigationButton("Team Statistics", TeamStatsRepViewModel.VIEW_NAME);
         return this;
     }
 
@@ -86,7 +112,9 @@ public class AppBuilder {
     public AppBuilder addUseCase2View() {
         // useCase2ViewModel = new UseCase2ViewModel();
         // useCase2View = new UseCase2View(useCase2ViewModel);
-        // cardPanel.add(useCase2View, UseCase2ViewModel.VIEW_NAME);
+        // cardPanel.add(new PageWithBackButton(useCase2View, navigationController),
+        //         UseCase2ViewModel.VIEW_NAME);
+        // homeView.addNavigationButton("<Use case 2 name>", UseCase2ViewModel.VIEW_NAME);
         return this;
     }
 
@@ -94,7 +122,9 @@ public class AppBuilder {
     public AppBuilder addUseCase3View() {
         // useCase3ViewModel = new UseCase3ViewModel();
         // useCase3View = new UseCase3View(useCase3ViewModel);
-        // cardPanel.add(useCase3View, UseCase3ViewModel.VIEW_NAME);
+        // cardPanel.add(new PageWithBackButton(useCase3View, navigationController),
+        //         UseCase3ViewModel.VIEW_NAME);
+        // homeView.addNavigationButton("<Use case 3 name>", UseCase3ViewModel.VIEW_NAME);
         return this;
     }
 
@@ -107,7 +137,9 @@ public class AppBuilder {
     public AppBuilder addUseCase4View() {
         // useCase4ViewModel = new UseCase4ViewModel();
         // useCase4View = new UseCase4View(useCase4ViewModel);
-        // cardPanel.add(useCase4View, UseCase4ViewModel.VIEW_NAME);
+        // cardPanel.add(new PageWithBackButton(useCase4View, navigationController),
+        //         UseCase4ViewModel.VIEW_NAME);
+        // homeView.addNavigationButton("<Use case 4 name>", UseCase4ViewModel.VIEW_NAME);
         return this;
     }
 
@@ -115,7 +147,9 @@ public class AppBuilder {
     public AppBuilder addUseCase5View() {
         // useCase5ViewModel = new UseCase5ViewModel();
         // useCase5View = new UseCase5View(useCase5ViewModel);
-        // cardPanel.add(useCase5View, UseCase5ViewModel.VIEW_NAME);
+        // cardPanel.add(new PageWithBackButton(useCase5View, navigationController),
+        //         UseCase5ViewModel.VIEW_NAME);
+        // homeView.addNavigationButton("<Use case 5 name>", UseCase5ViewModel.VIEW_NAME);
         return this;
     }
 
@@ -190,9 +224,8 @@ public class AppBuilder {
 
         application.add(cardPanel);
 
-        // First screen shown when the app opens (team decides which one):
-        // First screen shown when the app opens:
-        viewManagerModel.setState(TeamStatsRepViewModel.VIEW_NAME);
+        // First screen shown when the app opens: the home page.
+        viewManagerModel.setState(HomeViewModel.VIEW_NAME);
         viewManagerModel.notifyViewChanged();
 
         return application;

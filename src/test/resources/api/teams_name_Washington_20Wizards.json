@@ -1,0 +1,26 @@
+{
+  "get": "teams",
+  "parameters": {
+    "name": "Washington Wizards"
+  },
+  "errors": [],
+  "results": 1,
+  "response": [
+    {
+      "id": 41,
+      "name": "Washington Wizards",
+      "nickname": "Wizards",
+      "code": "WAS",
+      "city": "Washington",
+      "logo": "https://upload.wikimedia.org/x.png",
+      "allStar": false,
+      "nbaFranchise": true,
+      "leagues": {
+        "standard": {
+          "conference": "East",
+          "division": "Atlantic"
+        }
+      }
+    }
+  ]
+}

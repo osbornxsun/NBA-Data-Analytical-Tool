@@ -1,0 +1,39 @@
+{
+  "get": "teams/statistics",
+  "parameters": {
+    "id": "41",
+    "season": "2024"
+  },
+  "errors": [],
+  "results": 1,
+  "response": [
+    {
+      "games": 82,
+      "fastBreakPoints": 1250,
+      "pointsInPaint": 4100,
+      "biggestLead": 900,
+      "secondChancePoints": 1090,
+      "pointsOffTurnovers": 1290,
+      "longestRun": 540,
+      "points": 8986,
+      "fgm": 3341,
+      "fga": 7380,
+      "fgp": "45.3",
+      "ftm": 1290,
+      "fta": 1660,
+      "ftp": "77.7",
+      "tpm": 1014,
+      "tpa": 2968,
+      "tpp": "34.2",
+      "offReb": 820,
+      "defReb": 2690,
+      "totReb": 3510,
+      "assists": 2050,
+      "pFouls": 1610,
+      "steals": 610,
+      "turnovers": 1186,
+      "blocks": 420,
+      "plusMinus": "-1010"
+    }
+  ]
+}

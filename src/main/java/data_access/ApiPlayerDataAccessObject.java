@@ -29,9 +29,9 @@ public class ApiPlayerDataAccessObject implements ComparePlayersDataAccessInterf
     /** The API's search parameter needs at least this many characters. */
     private static final int MIN_SEARCH_LENGTH = 3;
 
-    private final ApiClient api;
+    private final ApiGateway api;
 
-    public ApiPlayerDataAccessObject(ApiClient api) {
+    public ApiPlayerDataAccessObject(ApiGateway api) {
         this.api = api;
     }
 

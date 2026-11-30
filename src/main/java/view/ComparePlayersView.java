@@ -16,10 +16,10 @@ import javax.swing.SwingUtilities;
 import javax.swing.SwingWorker;
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
-import java.awt.Window;
 import java.util.function.Function;
 import java.util.function.Predicate;
 
@@ -36,6 +36,8 @@ public class ComparePlayersView extends JPanel implements ComparePlayersViewMode
     private static final Color HIGHLIGHT_BACKGROUND = new Color(0xC8E6C9);
     private static final Color HIGHLIGHT_FOREGROUND = new Color(0x1B5E20);
     private static final Color CARD_BORDER = new Color(0xB0BEC5);
+    private static final int CARDS_WIDTH = 760;
+    private static final int CARDS_HEIGHT = 330;
 
     private final String viewName = ComparePlayersViewModel.VIEW_NAME;
     private final ComparePlayersViewModel viewModel;
@@ -45,7 +47,6 @@ public class ComparePlayersView extends JPanel implements ComparePlayersViewMode
     private final JTextField secondPlayerField = new JTextField(14);
     private final JTextField seasonField = new JTextField(5);
     private final JButton compareButton = new JButton(ComparePlayersViewModel.COMPARE_BUTTON_LABEL);
-    private final JButton exitButton = new JButton(ComparePlayersViewModel.EXIT_BUTTON_LABEL);
 
     private final JLabel titleLabel = new JLabel(ComparePlayersViewModel.TITLE_LABEL);
     private final JLabel errorLabel = new JLabel(" ");
@@ -64,6 +65,8 @@ public class ComparePlayersView extends JPanel implements ComparePlayersViewMode
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
         add(buildTopPanel(), BorderLayout.NORTH);
+        // Reserve room for the cards: the shared app window is sized once, before any cards exist.
+        cardsPanel.setPreferredSize(new Dimension(CARDS_WIDTH, CARDS_HEIGHT));
         add(cardsPanel, BorderLayout.CENTER);
         add(buildBottomPanel(), BorderLayout.SOUTH);
 
@@ -71,7 +74,6 @@ public class ComparePlayersView extends JPanel implements ComparePlayersViewMode
         firstPlayerField.addActionListener(e -> onCompare());
         secondPlayerField.addActionListener(e -> onCompare());
         seasonField.addActionListener(e -> onCompare());
-        exitButton.addActionListener(e -> onExit());
     }
 
     private JPanel buildTopPanel() {
@@ -104,14 +106,9 @@ public class ComparePlayersView extends JPanel implements ComparePlayersViewMode
         legend.setBackground(HIGHLIGHT_BACKGROUND);
         legend.setForeground(HIGHLIGHT_FOREGROUND);
 
-        JPanel bottom = new JPanel(new BorderLayout());
-        JPanel left = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        left.add(legend);
-        left.add(new JLabel("Season averages per game played; lower turnovers is better."));
-        JPanel right = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        right.add(exitButton);
-        bottom.add(left, BorderLayout.WEST);
-        bottom.add(right, BorderLayout.EAST);
+        JPanel bottom = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        bottom.add(legend);
+        bottom.add(new JLabel("Season averages per game played; lower turnovers is better."));
         return bottom;
     }
 
@@ -148,14 +145,6 @@ public class ComparePlayersView extends JPanel implements ComparePlayersViewMode
                 compareButton.setEnabled(true);
             }
         }.execute();
-    }
-
-    /** Closes the window this view is in. */
-    private void onExit() {
-        Window window = SwingUtilities.getWindowAncestor(this);
-        if (window != null) {
-            window.dispose();
-        }
     }
 
     /**

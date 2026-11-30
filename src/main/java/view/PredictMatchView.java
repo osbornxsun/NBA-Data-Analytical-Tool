@@ -37,10 +37,10 @@ import java.util.Map;
 
 /**
  * The View for the Predict Match Outcome use case.
- * <p>
- * The user enters two teams, a date and the factors to consider. The view shows
+ *
+ * <p>The user enters two teams, a date and the factors to consider; the view shows
  * each team's win probability and the saved prediction history. It only displays
- * what is in the state and passes user input to the controller.
+ * what is in the state and passes user input to the controller.</p>
  */
 public class PredictMatchView extends JPanel implements PredictMatchViewModelListener {
 
@@ -62,6 +62,7 @@ public class PredictMatchView extends JPanel implements PredictMatchViewModelLis
   private final JLabel summaryLabel = new JLabel(" ");
   private final JLabel modelLabel = new JLabel(" ");
   private final DefaultListModel<String> historyModel = new DefaultListModel<>();
+  private final JList<String> historyList = new JList<>(historyModel);
 
   /**
    * Creates the view and registers it as a listener on the view model.
@@ -79,6 +80,23 @@ public class PredictMatchView extends JPanel implements PredictMatchViewModelLis
     add(buildHistoryPanel(), BorderLayout.SOUTH);
 
     predictButton.addActionListener(e -> onPredict());
+    nameComponentsForTesting();
+  }
+
+  /** Stable names let end-to-end tests find components without reaching into private fields. */
+  private void nameComponentsForTesting() {
+    homeField.setName("homeTeamField");
+    awayField.setName("awayTeamField");
+    dateSpinner.setName("dateSpinner");
+    predictButton.setName("predictButton");
+    errorLabel.setName("errorLabel");
+    homeLabel.setName("homeLabel");
+    awayLabel.setName("awayLabel");
+    probabilityBar.setName("probabilityBar");
+    summaryLabel.setName("summaryLabel");
+    modelLabel.setName("modelLabel");
+    historyList.setName("historyList");
+    factorBoxes.forEach((key, box) -> box.setName("factor." + key));
   }
 
   private JPanel buildInputPanel() {
@@ -135,7 +153,7 @@ public class PredictMatchView extends JPanel implements PredictMatchViewModelLis
   }
 
   private JScrollPane buildHistoryPanel() {
-    JScrollPane scroll = new JScrollPane(new JList<>(historyModel));
+    JScrollPane scroll = new JScrollPane(historyList);
     scroll.setBorder(BorderFactory.createTitledBorder("Saved predictions (most recent first)"));
     scroll.setPreferredSize(new Dimension(620, 140));
     return scroll;
@@ -171,7 +189,7 @@ public class PredictMatchView extends JPanel implements PredictMatchViewModelLis
     }.execute();
   }
 
-  /** Redraws the view from the current state (always on the EDT). */
+  /** Redraws the view from the current state (always on the Event Dispatch Thread). */
   @Override
   public void stateChanged() {
     PredictMatchState state = viewModel.getState();

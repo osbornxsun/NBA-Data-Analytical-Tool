@@ -3,7 +3,7 @@ package entity.predictionDecorators;
 import entity.SeasonTeamStats;
 
 /**
- * A decorator whose contribution is  weight * (homeValue - awayValue).
+ * A decorator whose contribution is weight * (homeValue - awayValue).
  * <p>
  * The algorithm is fixed here (Template Method); each subclass only says which
  * statistic to read and how many points one unit of it is worth.

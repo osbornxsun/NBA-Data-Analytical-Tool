@@ -2,7 +2,9 @@ package app;
 
 // ===== SHARED imports =====
 import data_access.ApiClient;
+import data_access.ApiGateway;
 import data_access.ApiTeamDataAccessObject;
+import data_access.CachingApiGateway;
 import interface_adapter.ViewManagerModel;
 import interface_adapter.home.HomeViewModel;
 import interface_adapter.navigation.NavigationController;
@@ -19,12 +21,25 @@ import use_case.teamstatsrepresentation.TeamStatsRepInteractor;
 import use_case.teamstatsrepresentation.TeamStatsRepOutputBoundary;
 import view.TeamStatsRepView;
 
-// ===== Use case 2..5: add your imports here, in your own block =====
+
+// ===== Use case 2: Predict Match Outcome (Shivanshu) =====
+import data_access.FilePredictionHistoryDataAccessObject;
+import interface_adapter.predict_match.PredictMatchController;
+import interface_adapter.predict_match.PredictMatchPresenter;
+import interface_adapter.predict_match.PredictMatchViewModel;
+import use_case.predict_match.PredictMatchInputBoundary;
+import use_case.predict_match.PredictMatchInteractor;
+import use_case.predict_match.PredictMatchOutputBoundary;
+import view.PredictMatchView;
+
+// ===== Use case 3..5: add your imports here, in your own block =====
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 import java.awt.CardLayout;
+import java.nio.file.Path;
+import java.time.Duration;
 
 /**
  * Builds the whole app (Builder pattern), following the CA login example.
@@ -51,11 +66,19 @@ public class AppBuilder {
     // ONE NavigationController for switching screens (home page buttons + every "Back" button).
     private final NavigationController navigationController = new NavigationController(viewManagerModel);
 
-    // ONE API client (key from the API_SPORTS_KEY environment variable; never hard-code it).
-    private final ApiClient apiClient = new ApiClient(System.getenv("API_SPORTS_KEY"));
+    // Folder for everything the app saves between runs (API cache, prediction history).
+    private final Path dataDirectory = Path.of(System.getProperty("user.home"), ".nba-analytics");
+
+    // ONE gateway to the NBA API (key from the API_SPORTS_KEY environment variable; never hard-code it).
+    // The real ApiClient is wrapped in a file cache: repeat requests are answered from disk for 12 hours, which saves
+    // the free plan's 100 requests/day for every use case.
+    private final ApiGateway nbaApi = new CachingApiGateway(
+      new ApiClient(System.getenv("API_SPORTS_KEY")),
+      dataDirectory.resolve("cache"),
+      Duration.ofHours(12));
     // ONE DAO for the NBA API, shared by all five use cases.
     // Declared as the concrete class on purpose: each Interactor only sees its own interface.
-    private final ApiTeamDataAccessObject nbaDataAccessObject = new ApiTeamDataAccessObject(apiClient);
+    private final ApiTeamDataAccessObject nbaDataAccessObject = new ApiTeamDataAccessObject(nbaApi);
 
     // ===================== HOME PAGE =====================
     private HomeViewModel homeViewModel;
@@ -66,9 +89,11 @@ public class AppBuilder {
     private TeamStatsRepViewModel teamStatsRepViewModel;
     private TeamStatsRepView teamStatsRepView;
 
-    // Use case 2: <name> (<owner>)
-    // private UseCase2ViewModel useCase2ViewModel;
-    // private UseCase2View useCase2View;
+    // Use case 2: Predict Match Outcome (Shivanshu)
+    private PredictMatchViewModel predictMatchViewModel;
+    private PredictMatchView predictMatchView;
+    private final FilePredictionHistoryDataAccessObject predictionHistoryDataAccessObject =
+      new FilePredictionHistoryDataAccessObject(dataDirectory.resolve("predictions.json"));
 
     // Use case 3: <name> (<owner>)
     // private UseCase3ViewModel useCase3ViewModel;
@@ -108,13 +133,14 @@ public class AppBuilder {
         return this;
     }
 
-    /** Use case 2 view. */
-    public AppBuilder addUseCase2View() {
-        // useCase2ViewModel = new UseCase2ViewModel();
-        // useCase2View = new UseCase2View(useCase2ViewModel);
-        // cardPanel.add(new PageWithBackButton(useCase2View, navigationController),
-        //         UseCase2ViewModel.VIEW_NAME);
-        // homeView.addNavigationButton("<Use case 2 name>", UseCase2ViewModel.VIEW_NAME);
+    /** Use case 2: Predict Match Outcome view (Shivanshu).  */
+    public AppBuilder addPredictMatchView() {
+        // The checkbox labels come from here, prevents view from accessing enum.
+        predictMatchViewModel = new PredictMatchViewModel(PredictMatchUseCaseFactory.factorOptions());
+        predictMatchView = new PredictMatchView(predictMatchViewModel);
+        cardPanel.add(new PageWithBackButton(predictMatchView, navigationController),
+          PredictMatchViewModel.VIEW_NAME);
+        homeView.addNavigationButton("Predict Match Outcome", PredictMatchViewModel.VIEW_NAME);
         return this;
     }
 
@@ -168,8 +194,8 @@ public class AppBuilder {
         return this;
     }
 
-    /** Use case 2. */
-    public AppBuilder addUseCase2UseCase() {
+    /** Use case 2: Predict Match Outcome view (Shivanshu). */
+    public AppBuilder addPredictMatchUseCase() {
         // final UseCase2OutputBoundary useCase2OutputBoundary =
         //         new UseCase2Presenter(viewManagerModel, useCase2ViewModel);
         // final UseCase2InputBoundary useCase2Interactor =
@@ -182,13 +208,16 @@ public class AppBuilder {
 
     /** Use case 3. */
     public AppBuilder addUseCase3UseCase() {
-        // final UseCase3OutputBoundary useCase3OutputBoundary =
-        //         new UseCase3Presenter(viewManagerModel, useCase3ViewModel);
-        // final UseCase3InputBoundary useCase3Interactor =
-        //         new UseCase3Interactor(nbaDataAccessObject, useCase3OutputBoundary);
-        //
-        // final UseCase3Controller useCase3Controller = new UseCase3Controller(useCase3Interactor);
-        // useCase3View.setUseCase3Controller(useCase3Controller);
+        // No viewManagerModel: this presenter never switches screens.
+        final PredictMatchOutputBoundary predictMatchOutputBoundary =
+          new PredictMatchPresenter(predictMatchViewModel);
+        final PredictMatchInputBoundary predictMatchInteractor = new PredictMatchInteractor(
+          nbaDataAccessObject, predictionHistoryDataAccessObject, predictMatchOutputBoundary);
+
+        final PredictMatchController predictMatchController = new PredictMatchController(predictMatchInteractor);
+        predictMatchView.setController(predictMatchController);
+        // Show predictions saved in earlier runs as soon as the page opens.
+        predictMatchController.loadHistory();
         return this;
     }
 

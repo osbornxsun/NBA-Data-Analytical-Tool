@@ -32,6 +32,15 @@ import use_case.predict_match.PredictMatchInteractor;
 import use_case.predict_match.PredictMatchOutputBoundary;
 import view.PredictMatchView;
 
+// ===== Use case 4: Player Card Comparison (Lankai) =====
+import interface_adapter.compare_players.ComparePlayersController;
+import interface_adapter.compare_players.ComparePlayersPresenter;
+import interface_adapter.compare_players.ComparePlayersViewModel;
+import use_case.compare_players.ComparePlayersInputBoundary;
+import use_case.compare_players.ComparePlayersInteractor;
+import use_case.compare_players.ComparePlayersOutputBoundary;
+import view.ComparePlayersView;
+
 // ===== Use case 5: Match Statistics =====
 import interface_adapter.match_statistics.MatchStatisticsController;
 import interface_adapter.match_statistics.MatchStatisticsPresenter;
@@ -104,9 +113,9 @@ public class AppBuilder {
     // private UseCase3ViewModel useCase3ViewModel;
     // private UseCase3View useCase3View;
 
-    // Use case 4: <name> (<owner>)
-    // private UseCase4ViewModel useCase4ViewModel;
-    // private UseCase4View useCase4View;
+    // Use case 4: Player Card Comparison (Lankai)
+    private ComparePlayersViewModel comparePlayersViewModel;
+    private ComparePlayersView comparePlayersView;
 
     // Use case 5: Match Statistics
     private MatchStatisticsViewModel matchStatisticsViewModel;
@@ -159,18 +168,13 @@ public class AppBuilder {
         return this;
     }
 
-    /**
-     * Use case 4 view.
-     * If this use case shares a screen with another one (like ChangePassword and
-     * Logout both live on LoggedInView in the example), delete this method and set
-     * the controller on that existing view in addUseCase4UseCase() instead.
-     */
-    public AppBuilder addUseCase4View() {
-        // useCase4ViewModel = new UseCase4ViewModel();
-        // useCase4View = new UseCase4View(useCase4ViewModel);
-        // cardPanel.add(new PageWithBackButton(useCase4View, navigationController),
-        //         UseCase4ViewModel.VIEW_NAME);
-        // homeView.addNavigationButton("<Use case 4 name>", UseCase4ViewModel.VIEW_NAME);
+    /** Use case 4: Player Card Comparison view (Lankai). */
+    public AppBuilder addComparePlayersView() {
+        comparePlayersViewModel = new ComparePlayersViewModel();
+        comparePlayersView = new ComparePlayersView(comparePlayersViewModel);
+        cardPanel.add(new PageWithBackButton(comparePlayersView, navigationController),
+                ComparePlayersViewModel.VIEW_NAME);
+        homeView.addNavigationButton("Compare Players", ComparePlayersViewModel.VIEW_NAME);
         return this;
     }
 
@@ -226,15 +230,15 @@ public class AppBuilder {
         return this;
     }
 
-    /** Use case 4. */
-    public AppBuilder addUseCase4UseCase() {
-        // final UseCase4OutputBoundary useCase4OutputBoundary =
-        //         new UseCase4Presenter(viewManagerModel, useCase4ViewModel);
-        // final UseCase4InputBoundary useCase4Interactor =
-        //         new UseCase4Interactor(nbaDataAccessObject, useCase4OutputBoundary);
-        //
-        // final UseCase4Controller useCase4Controller = new UseCase4Controller(useCase4Interactor);
-        // useCase4View.setUseCase4Controller(useCase4Controller);
+    /** Use case 4: Player Card Comparison (Lankai). */
+    public AppBuilder addComparePlayersUseCase() {
+        // No viewManagerModel: this presenter never switches screens.
+        final ComparePlayersOutputBoundary comparePlayersOutputBoundary =
+                new ComparePlayersPresenter(comparePlayersViewModel);
+        final ComparePlayersInputBoundary comparePlayersInteractor =
+                new ComparePlayersInteractor(nbaDataAccessObject, comparePlayersOutputBoundary);
+
+        comparePlayersView.setController(new ComparePlayersController(comparePlayersInteractor));
         return this;
     }
 

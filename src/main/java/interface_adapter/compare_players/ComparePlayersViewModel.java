@@ -13,7 +13,6 @@ public class ComparePlayersViewModel {
     public static final String SECOND_PLAYER_LABEL = "Player 2:";
     public static final String SEASON_LABEL = "Season:";
     public static final String COMPARE_BUTTON_LABEL = "Compare";
-    public static final String EXIT_BUTTON_LABEL = "Exit";
 
     public static final String VIEW_NAME = "compare players";
 

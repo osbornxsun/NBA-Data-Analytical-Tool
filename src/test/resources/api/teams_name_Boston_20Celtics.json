@@ -1,0 +1,26 @@
+{
+  "get": "teams",
+  "parameters": {
+    "name": "Boston Celtics"
+  },
+  "errors": [],
+  "results": 1,
+  "response": [
+    {
+      "id": 2,
+      "name": "Boston Celtics",
+      "nickname": "Celtics",
+      "code": "BOS",
+      "city": "Boston",
+      "logo": "https://upload.wikimedia.org/x.png",
+      "allStar": false,
+      "nbaFranchise": true,
+      "leagues": {
+        "standard": {
+          "conference": "East",
+          "division": "Atlantic"
+        }
+      }
+    }
+  ]
+}

@@ -1,20 +1,56 @@
 package data_access;
 
 
+import entity.BoxScore;
+import entity.Game;
+import use_case.match_statistics.MatchStatisticsDataAccessInterface;
+import java.io.IOException;
+import java.util.List;
+import java.util.Optional;
+import entity.Player;
+import entity.PlayerGameStats;
 import entity.SeasonTeam;
 import entity.SeasonTeamStats;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import use_case.DataAccessException;
+import use_case.compare_players.ComparePlayersDataAccessInterface;
+import use_case.predict_match.PredictMatchDataAccessInterface;
 import use_case.teamstatsrepresentation.TeamStatsRepDataAccessInterface;
 
 
-public class ApiTeamDataAccessObject implements TeamStatsRepDataAccessInterface{
+public class ApiTeamDataAccessObject implements TeamStatsRepDataAccessInterface, PredictMatchDataAccessInterface,
+        MatchStatisticsDataAccessInterface, ComparePlayersDataAccessInterface {
 
-    private final ApiClient api;
+    private final ApiGateway api;
+    private final ApiMatchStatisticsDataAccessObject matchStatistics;
+    private final ApiPlayerDataAccessObject players;
 
-    public ApiTeamDataAccessObject(ApiClient api) {
+    public ApiTeamDataAccessObject(ApiGateway api) {
         this.api = api;
+        this.matchStatistics = new ApiMatchStatisticsDataAccessObject(api);
+        this.players = new ApiPlayerDataAccessObject(api);
+    }
+
+    // Use case 4: Player Card Comparison -- delegates to ApiPlayerDataAccessObject.
+    @Override
+    public List<Player> searchPlayers(String name) throws DataAccessException {
+        return players.searchPlayers(name);
+    }
+
+    @Override
+    public List<PlayerGameStats> getSeasonGameStats(int playerId, int season) throws DataAccessException {
+        return players.getSeasonGameStats(playerId, season);
+    }
+
+    @Override
+    public List<Game> getGamesForTeam(int teamId, int season) throws IOException {
+        return matchStatistics.getGamesForTeam(teamId, season);
+    }
+
+    @Override
+    public Optional<BoxScore> getBoxScore(int gameId) throws IOException {
+        return matchStatistics.getBoxScore(gameId);
     }
 
     @Override

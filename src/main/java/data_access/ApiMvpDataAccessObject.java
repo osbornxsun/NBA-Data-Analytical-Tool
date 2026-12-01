@@ -26,18 +26,18 @@ public class ApiMvpDataAccessObject implements PredictMvpDataAccessInterface {
 
     private static final ZoneId NBA_TIME_ZONE = ZoneId.of("America/Toronto");
 
-    private final ApiClient api;
+    private final ApiGateway api;
     private final int season;
     private final LocalDate today;
 
     /** Player averages per team id, so repeated lookups don't use up API requests. */
     private final Map<Integer, List<MvpCandidate>> playerAveragesCache = new HashMap<>();
 
-    public ApiMvpDataAccessObject(ApiClient api) {
+    public ApiMvpDataAccessObject(ApiGateway api) {
         this(api, DEMO_SEASON, DEMO_TODAY);
     }
 
-    public ApiMvpDataAccessObject(ApiClient api, int season, LocalDate today) {
+    public ApiMvpDataAccessObject(ApiGateway api, int season, LocalDate today) {
         this.api = api;
         this.season = season;
         this.today = today;

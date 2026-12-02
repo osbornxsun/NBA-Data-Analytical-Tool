@@ -11,13 +11,13 @@ public class Main {
                 .addHomeView()
                 .addTeamStatsRepView()
                 .addPredictMatchView()
-                .addUseCase3View()
+                .addPredictMvpView()
                 .addComparePlayersView()
                 .addMatchStatisticsView()
                 // 2) then all use cases
                 .addTeamStatsRepUseCase()
                 .addPredictMatchUseCase()
-                .addUseCase3UseCase()
+                .addPredictMvpUseCase()
                 .addComparePlayersUseCase()
                 .addMatchStatisticsUseCase()
                 .build();

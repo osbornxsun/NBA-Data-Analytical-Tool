@@ -32,6 +32,15 @@ import use_case.predict_match.PredictMatchInteractor;
 import use_case.predict_match.PredictMatchOutputBoundary;
 import view.PredictMatchView;
 
+// ===== Use case 3: Predict Next Matchup MVP (Quinton) =====
+import interface_adapter.predict_mvp.PredictMvpController;
+import interface_adapter.predict_mvp.PredictMvpPresenter;
+import interface_adapter.predict_mvp.PredictMvpViewModel;
+import use_case.predict_mvp.PredictMvpInputBoundary;
+import use_case.predict_mvp.PredictMvpInteractor;
+import use_case.predict_mvp.PredictMvpOutputBoundary;
+import view.PredictMvpView;
+
 // ===== Use case 4: Player Card Comparison (Lankai) =====
 import interface_adapter.compare_players.ComparePlayersController;
 import interface_adapter.compare_players.ComparePlayersPresenter;
@@ -109,9 +118,9 @@ public class AppBuilder {
     private final FilePredictionHistoryDataAccessObject predictionHistoryDataAccessObject =
       new FilePredictionHistoryDataAccessObject(dataDirectory.resolve("predictions.json"));
 
-    // Use case 3: <name> (<owner>)
-    // private UseCase3ViewModel useCase3ViewModel;
-    // private UseCase3View useCase3View;
+    // Use case 3: Predict Next Matchup MVP (Quinton)
+    private PredictMvpViewModel predictMvpViewModel;
+    private PredictMvpView predictMvpView;
 
     // Use case 4: Player Card Comparison (Lankai)
     private ComparePlayersViewModel comparePlayersViewModel;
@@ -158,13 +167,13 @@ public class AppBuilder {
         return this;
     }
 
-    /** Use case 3 view. */
-    public AppBuilder addUseCase3View() {
-        // useCase3ViewModel = new UseCase3ViewModel();
-        // useCase3View = new UseCase3View(useCase3ViewModel);
-        // cardPanel.add(new PageWithBackButton(useCase3View, navigationController),
-        //         UseCase3ViewModel.VIEW_NAME);
-        // homeView.addNavigationButton("<Use case 3 name>", UseCase3ViewModel.VIEW_NAME);
+    /** Use case 3: Predict Next Matchup MVP view (Quinton). */
+    public AppBuilder addPredictMvpView() {
+        predictMvpViewModel = new PredictMvpViewModel();
+        predictMvpView = new PredictMvpView(predictMvpViewModel);
+        cardPanel.add(new PageWithBackButton(predictMvpView, navigationController),
+                PredictMvpViewModel.VIEW_NAME);
+        homeView.addNavigationButton("Predict Next Matchup MVP", PredictMvpViewModel.VIEW_NAME);
         return this;
     }
 
@@ -218,15 +227,16 @@ public class AppBuilder {
         return this;
     }
 
-    /** Use case 3. */
-    public AppBuilder addUseCase3UseCase() {
-        // final UseCase3OutputBoundary useCase3OutputBoundary =
-        //         new UseCase3Presenter(viewManagerModel, useCase3ViewModel);
-        // final UseCase3InputBoundary useCase2Interactor =
-        //         new UseCase3Interactor(nbaDataAccessObject, useCase3OutputBoundary);
-        //
-        // final UseCase3Controller useCase3Controller = new UseCase3Controller(useCase2Interactor);
-        // useCase3View.setUseCase3Controller(useCase3Controller);
+    /** Use case 3: Predict Next Matchup MVP (Quinton). */
+    public AppBuilder addPredictMvpUseCase() {
+        // No viewManagerModel: this presenter never switches screens.
+        final PredictMvpOutputBoundary predictMvpOutputBoundary =
+                new PredictMvpPresenter(predictMvpViewModel);
+        final PredictMvpInputBoundary predictMvpInteractor =
+                new PredictMvpInteractor(nbaDataAccessObject, predictMvpOutputBoundary);
+
+        final PredictMvpController predictMvpController = new PredictMvpController(predictMvpInteractor);
+        predictMvpView.setController(predictMvpController);
         return this;
     }
 

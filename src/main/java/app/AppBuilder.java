@@ -3,6 +3,7 @@ package app;
 // ===== SHARED imports =====
 import data_access.ApiClient;
 import data_access.ApiGateway;
+import data_access.ApiMatchStatisticsDataAccessObject;
 import data_access.ApiTeamDataAccessObject;
 import data_access.CachingApiGateway;
 import interface_adapter.ViewManagerModel;
@@ -99,8 +100,7 @@ public class AppBuilder {
       new ApiClient(System.getenv("API_SPORTS_KEY")),
       dataDirectory.resolve("cache"),
       Duration.ofHours(12));
-    // ONE DAO for the NBA API, shared by all five use cases.
-    // Declared as the concrete class on purpose: each Interactor only sees its own interface.
+    // The team DAO and the dedicated Match Statistics DAO share the cached NBA gateway.
     private final ApiTeamDataAccessObject nbaDataAccessObject = new ApiTeamDataAccessObject(nbaApi);
 
     // ===================== HOME PAGE =====================
@@ -255,7 +255,7 @@ public class AppBuilder {
     /** Use case 5. */
     public AppBuilder addMatchStatisticsUseCase() {
         MatchStatisticsPresenter presenter = new MatchStatisticsPresenter(matchStatisticsViewModel);
-        MatchStatisticsInteractor interactor = new MatchStatisticsInteractor(nbaDataAccessObject, presenter);
+        MatchStatisticsInteractor interactor = new MatchStatisticsInteractor(new ApiMatchStatisticsDataAccessObject(nbaApi), presenter);
         matchStatisticsView.setController(new MatchStatisticsController(interactor));
         return this;
     }

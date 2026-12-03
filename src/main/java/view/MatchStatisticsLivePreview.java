@@ -1,7 +1,7 @@
 package view;
 
 import data_access.ApiClient;
-import data_access.ApiTeamDataAccessObject;
+import data_access.ApiMatchStatisticsDataAccessObject;
 import interface_adapter.match_statistics.MatchStatisticsController;
 import interface_adapter.match_statistics.MatchStatisticsPresenter;
 import interface_adapter.match_statistics.MatchStatisticsViewModel;
@@ -24,7 +24,7 @@ public final class MatchStatisticsLivePreview {
         }
 
         MatchStatisticsDataAccessInterface liveData =
-                new ApiTeamDataAccessObject(new ApiClient(apiKey));
+                new ApiMatchStatisticsDataAccessObject(new ApiClient(apiKey));
 
         SwingUtilities.invokeLater(() -> {
             MatchStatisticsViewModel viewModel = new MatchStatisticsViewModel();

@@ -1,12 +1,7 @@
 package data_access;
 
 
-import entity.BoxScore;
-import entity.Game;
-import use_case.match_statistics.MatchStatisticsDataAccessInterface;
-import java.io.IOException;
 import java.util.List;
-import java.util.Optional;
 import entity.Player;
 import entity.PlayerGameStats;
 import entity.SeasonTeam;
@@ -22,16 +17,14 @@ import use_case.predict_mvp.NextGame;
 import use_case.predict_mvp.PredictMvpDataAccessInterface;
 
 public class ApiTeamDataAccessObject implements TeamStatsRepDataAccessInterface, PredictMatchDataAccessInterface,
-        MatchStatisticsDataAccessInterface, ComparePlayersDataAccessInterface, PredictMvpDataAccessInterface {
+        ComparePlayersDataAccessInterface, PredictMvpDataAccessInterface {
 
     private final ApiGateway api;
-    private final ApiMatchStatisticsDataAccessObject matchStatistics;
     private final ApiPlayerDataAccessObject players;
     private final ApiMvpDataAccessObject mvpData;
 
     public ApiTeamDataAccessObject(ApiGateway api) {
         this.api = api;
-        this.matchStatistics = new ApiMatchStatisticsDataAccessObject(api);
         this.players = new ApiPlayerDataAccessObject(api);
         this.mvpData = new ApiMvpDataAccessObject(api);
     }
@@ -61,16 +54,6 @@ public class ApiTeamDataAccessObject implements TeamStatsRepDataAccessInterface,
     @Override
     public List<PlayerGameStats> getSeasonGameStats(int playerId, int season) throws DataAccessException {
         return players.getSeasonGameStats(playerId, season);
-    }
-
-    @Override
-    public List<Game> getGamesForTeam(int teamId, int season) throws IOException {
-        return matchStatistics.getGamesForTeam(teamId, season);
-    }
-
-    @Override
-    public Optional<BoxScore> getBoxScore(int gameId) throws IOException {
-        return matchStatistics.getBoxScore(gameId);
     }
 
     @Override

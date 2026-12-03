@@ -23,7 +23,7 @@ class ApiMatchStatisticsDataAccessObjectTest {
                 .put("date", new org.json.JSONObject().put("start", "2024-11-01T00:00:00Z"))
                 .put("status", new org.json.JSONObject().put("long", "Finished"));
         var statistics = fixture("away-first");
-        var dao = new ApiTeamDataAccessObject(path -> switch (path) {
+        var dao = new ApiMatchStatisticsDataAccessObject(path -> switch (path) {
             case "/games?team=17&season=2024&league=standard", "/games?id=50" -> games;
             case "/games/statistics?id=50" -> statistics;
             default -> throw new AssertionError("Unexpected API path " + path);

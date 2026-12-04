@@ -4,6 +4,7 @@ package app;
 import data_access.ApiClient;
 import data_access.ApiGateway;
 import data_access.ApiMatchStatisticsDataAccessObject;
+import data_access.ApiPlayerDataAccessObject;
 import data_access.ApiTeamDataAccessObject;
 import data_access.CachingApiGateway;
 import interface_adapter.ViewManagerModel;
@@ -246,7 +247,7 @@ public class AppBuilder {
         final ComparePlayersOutputBoundary comparePlayersOutputBoundary =
                 new ComparePlayersPresenter(comparePlayersViewModel);
         final ComparePlayersInputBoundary comparePlayersInteractor =
-                new ComparePlayersInteractor(nbaDataAccessObject, comparePlayersOutputBoundary);
+                new ComparePlayersInteractor(new ApiPlayerDataAccessObject(nbaApi), comparePlayersOutputBoundary);
 
         comparePlayersView.setController(new ComparePlayersController(comparePlayersInteractor));
         return this;

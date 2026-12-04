@@ -4,6 +4,7 @@ package app;
 import data_access.ApiClient;
 import data_access.ApiGateway;
 import data_access.ApiMatchStatisticsDataAccessObject;
+import data_access.ApiMvpDataAccessObject;
 import data_access.ApiTeamDataAccessObject;
 import data_access.CachingApiGateway;
 import interface_adapter.ViewManagerModel;
@@ -233,7 +234,7 @@ public class AppBuilder {
         final PredictMvpOutputBoundary predictMvpOutputBoundary =
                 new PredictMvpPresenter(predictMvpViewModel);
         final PredictMvpInputBoundary predictMvpInteractor =
-                new PredictMvpInteractor(nbaDataAccessObject, predictMvpOutputBoundary);
+                new PredictMvpInteractor(new ApiMvpDataAccessObject(nbaApi), predictMvpOutputBoundary);
 
         final PredictMvpController predictMvpController = new PredictMvpController(predictMvpInteractor);
         predictMvpView.setController(predictMvpController);

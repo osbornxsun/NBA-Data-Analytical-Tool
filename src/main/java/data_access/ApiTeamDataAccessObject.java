@@ -1,39 +1,22 @@
 package data_access;
 
 
-import java.util.List;
-import entity.Player;
-import entity.PlayerGameStats;
 import entity.SeasonTeam;
 import entity.SeasonTeamStats;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import use_case.DataAccessException;
-import use_case.compare_players.ComparePlayersDataAccessInterface;
 import use_case.predict_match.PredictMatchDataAccessInterface;
 import use_case.teamstatsrepresentation.TeamStatsRepDataAccessInterface;
 
 
-public class ApiTeamDataAccessObject implements TeamStatsRepDataAccessInterface, PredictMatchDataAccessInterface,
-        ComparePlayersDataAccessInterface {
+public class ApiTeamDataAccessObject implements TeamStatsRepDataAccessInterface,
+        PredictMatchDataAccessInterface {
 
     private final ApiGateway api;
-    private final ApiPlayerDataAccessObject players;
 
     public ApiTeamDataAccessObject(ApiGateway api) {
         this.api = api;
-        this.players = new ApiPlayerDataAccessObject(api);
-    }
-
-    // Use case 4: Player Card Comparison -- delegates to ApiPlayerDataAccessObject.
-    @Override
-    public List<Player> searchPlayers(String name) throws DataAccessException {
-        return players.searchPlayers(name);
-    }
-
-    @Override
-    public List<PlayerGameStats> getSeasonGameStats(int playerId, int season) throws DataAccessException {
-        return players.getSeasonGameStats(playerId, season);
     }
 
     @Override

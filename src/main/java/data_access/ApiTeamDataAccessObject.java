@@ -12,37 +12,17 @@ import use_case.DataAccessException;
 import use_case.compare_players.ComparePlayersDataAccessInterface;
 import use_case.predict_match.PredictMatchDataAccessInterface;
 import use_case.teamstatsrepresentation.TeamStatsRepDataAccessInterface;
-import entity.MvpCandidate;
-import use_case.predict_mvp.NextGame;
-import use_case.predict_mvp.PredictMvpDataAccessInterface;
+
 
 public class ApiTeamDataAccessObject implements TeamStatsRepDataAccessInterface, PredictMatchDataAccessInterface,
-        ComparePlayersDataAccessInterface, PredictMvpDataAccessInterface {
+        ComparePlayersDataAccessInterface {
 
     private final ApiGateway api;
     private final ApiPlayerDataAccessObject players;
-    private final ApiMvpDataAccessObject mvpData;
 
     public ApiTeamDataAccessObject(ApiGateway api) {
         this.api = api;
         this.players = new ApiPlayerDataAccessObject(api);
-        this.mvpData = new ApiMvpDataAccessObject(api);
-    }
-
-    // Use case 3: Predict MVP (Quinton) -- forwards to ApiMvpDataAccessObject.
-    @Override
-    public Integer findTeamId(String teamName) throws DataAccessException {
-        return mvpData.findTeamId(teamName);
-    }
-
-    @Override
-    public NextGame findNextGame(int teamId1, int teamId2) throws DataAccessException {
-        return mvpData.findNextGame(teamId1, teamId2);
-    }
-
-    @Override
-    public List<MvpCandidate> getPlayerAverages(int teamId, String teamName) throws DataAccessException {
-        return mvpData.getPlayerAverages(teamId, teamName);
     }
 
     // Use case 4: Player Card Comparison -- delegates to ApiPlayerDataAccessObject.

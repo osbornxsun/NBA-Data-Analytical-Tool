@@ -2,7 +2,7 @@ package app;
 
 import data_access.ApiClient;
 import data_access.ApiGateway;
-import data_access.ApiTeamDataAccessObject;
+import data_access.ApiPlayerDataAccessObject;
 import data_access.CachingApiGateway;
 import interface_adapter.compare_players.ComparePlayersController;
 import interface_adapter.compare_players.ComparePlayersPresenter;
@@ -33,7 +33,7 @@ public final class ComparePlayersMain {
             ApiGateway api = new CachingApiGateway(
                     new ApiClient(System.getenv("API_SPORTS_KEY")),
                     dataDir.resolve("cache"), Duration.ofHours(12));
-            ApiTeamDataAccessObject dao = new ApiTeamDataAccessObject(api);
+            ApiPlayerDataAccessObject dao = new ApiPlayerDataAccessObject(api);
 
             // Interface adapters
             ComparePlayersViewModel viewModel = new ComparePlayersViewModel();

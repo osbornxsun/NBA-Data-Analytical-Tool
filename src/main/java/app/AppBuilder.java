@@ -3,6 +3,9 @@ package app;
 // ===== SHARED imports =====
 import data_access.ApiClient;
 import data_access.ApiGateway;
+import data_access.ApiMatchStatisticsDataAccessObject;
+import data_access.ApiMvpDataAccessObject;
+import data_access.ApiPlayerDataAccessObject;
 import data_access.ApiTeamDataAccessObject;
 import data_access.CachingApiGateway;
 import interface_adapter.ViewManagerModel;
@@ -99,8 +102,7 @@ public class AppBuilder {
       new ApiClient(System.getenv("API_SPORTS_KEY")),
       dataDirectory.resolve("cache"),
       Duration.ofHours(12));
-    // ONE DAO for the NBA API, shared by all five use cases.
-    // Declared as the concrete class on purpose: each Interactor only sees its own interface.
+    // The team DAO and the dedicated Match Statistics DAO share the cached NBA gateway.
     private final ApiTeamDataAccessObject nbaDataAccessObject = new ApiTeamDataAccessObject(nbaApi);
 
     // ===================== HOME PAGE =====================
@@ -233,7 +235,7 @@ public class AppBuilder {
         final PredictMvpOutputBoundary predictMvpOutputBoundary =
                 new PredictMvpPresenter(predictMvpViewModel);
         final PredictMvpInputBoundary predictMvpInteractor =
-                new PredictMvpInteractor(nbaDataAccessObject, predictMvpOutputBoundary);
+                new PredictMvpInteractor(new ApiMvpDataAccessObject(nbaApi), predictMvpOutputBoundary);
 
         final PredictMvpController predictMvpController = new PredictMvpController(predictMvpInteractor);
         predictMvpView.setController(predictMvpController);
@@ -246,7 +248,7 @@ public class AppBuilder {
         final ComparePlayersOutputBoundary comparePlayersOutputBoundary =
                 new ComparePlayersPresenter(comparePlayersViewModel);
         final ComparePlayersInputBoundary comparePlayersInteractor =
-                new ComparePlayersInteractor(nbaDataAccessObject, comparePlayersOutputBoundary);
+                new ComparePlayersInteractor(new ApiPlayerDataAccessObject(nbaApi), comparePlayersOutputBoundary);
 
         comparePlayersView.setController(new ComparePlayersController(comparePlayersInteractor));
         return this;
@@ -255,7 +257,7 @@ public class AppBuilder {
     /** Use case 5. */
     public AppBuilder addMatchStatisticsUseCase() {
         MatchStatisticsPresenter presenter = new MatchStatisticsPresenter(matchStatisticsViewModel);
-        MatchStatisticsInteractor interactor = new MatchStatisticsInteractor(nbaDataAccessObject, presenter);
+        MatchStatisticsInteractor interactor = new MatchStatisticsInteractor(new ApiMatchStatisticsDataAccessObject(nbaApi), presenter);
         matchStatisticsView.setController(new MatchStatisticsController(interactor));
         return this;
     }

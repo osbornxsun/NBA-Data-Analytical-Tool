@@ -16,6 +16,31 @@
             this.presenter = presenter;
         }
 
+        @Override
+        public void execute(TeamStatsRepInputData inputData) {
+            String teamName = inputData.getTeamName();
+            int season = inputData.getSeason();
+
+            if (teamName == null || teamName.isBlank()) {
+                presenter.prepareFailView("Please enter a team name.");
+                return;
+            }
+
+            try {
+                SeasonTeam team = teamStatsDAO.getSeasonTeam(teamName, season);
+                if (team == null) {
+                    presenter.prepareFailView("Team \"" + teamName + "\" not found.");
+                    return;
+                }
+
+                TeamStatsRepOutputData outputData = toOutputData(team);
+                presenter.prepareSuccessView(outputData);
+
+            } catch (DataAccessException e) {
+                presenter.prepareFailView("Could not load data: " + e.getMessage());
+            }
+        }
+
         private TeamStatsRepOutputData toOutputData(SeasonTeam team) {
             SeasonTeamStats stats = team.getStats();
             return new TeamStatsRepOutputData(
@@ -47,30 +72,5 @@
                     stats.getPlusMinus(),
                     stats.getBiggestLead(),
                     stats.getLongestRun());
-        }
-
-        @Override
-        public void execute(TeamStatsRepInputData inputData) {
-            String teamName = inputData.getTeamName();
-            int season = inputData.getSeason();
-
-            if (teamName == null || teamName.isBlank()) {
-                presenter.prepareFailView("Please enter a team name.");
-                return;
-            }
-
-            try {
-                SeasonTeam team = teamStatsDAO.getSeasonTeam(teamName, season);
-                if (team == null) {
-                    presenter.prepareFailView("Team \"" + teamName + "\" not found.");
-                    return;
-                }
-
-                TeamStatsRepOutputData outputData = toOutputData(team);
-                presenter.prepareSuccessView(outputData);
-
-            } catch (DataAccessException e) {
-                presenter.prepareFailView("Could not load data: " + e.getMessage());
-            }
         }
     }

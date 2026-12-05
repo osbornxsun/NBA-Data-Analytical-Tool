@@ -8,6 +8,7 @@ import data_access.ApiMvpDataAccessObject;
 import data_access.ApiPlayerDataAccessObject;
 import data_access.ApiTeamDataAccessObject;
 import data_access.CachingApiGateway;
+import entity.predictionDecorators.StatFactor;
 import interface_adapter.ViewManagerModel;
 import interface_adapter.home.HomeViewModel;
 import interface_adapter.navigation.NavigationController;
@@ -66,6 +67,8 @@ import javax.swing.WindowConstants;
 import java.awt.CardLayout;
 import java.nio.file.Path;
 import java.time.Duration;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * Builds the whole app (Builder pattern), following the CA login example.
@@ -161,7 +164,11 @@ public class AppBuilder {
     /** Use case 2: Predict Match Outcome view (Shivanshu).  */
     public AppBuilder addPredictMatchView() {
         // The checkbox labels come from here, prevents view from accessing enum.
-        predictMatchViewModel = new PredictMatchViewModel(PredictMatchUseCaseFactory.factorOptions());
+        Map<String, String> options = new LinkedHashMap<>();
+        for (StatFactor factor : StatFactor.values()) {
+            options.put(factor.name(), factor.getLabel());
+        }
+        predictMatchViewModel = new PredictMatchViewModel(options);
         predictMatchView = new PredictMatchView(predictMatchViewModel);
         cardPanel.add(new PageWithBackButton(predictMatchView, navigationController),
           PredictMatchViewModel.VIEW_NAME);

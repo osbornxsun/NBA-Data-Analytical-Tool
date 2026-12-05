@@ -1,4 +1,4 @@
-package app;
+package e2e;
 
 import data_access.ApiGateway;
 import data_access.ApiTeamDataAccessObject;

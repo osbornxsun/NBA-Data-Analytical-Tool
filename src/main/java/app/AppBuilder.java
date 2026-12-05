@@ -75,8 +75,8 @@ import java.time.Duration;
  *  2. Main calls addHomeView() FIRST, then ALL addXView(), then ALL addXUseCase().
  *  3. Each addXView() wraps its view in PageWithBackButton (adds "Back to Home") and
  *     adds its own home-page button with homeView.addNavigationButton(...).
- *  4. Use the shared viewManagerModel, navigationController and nbaDataAccessObject.
- *     Never create another. The DAO implements each use case's DataAccessInterface.
+ *  4. Use the shared viewManagerModel, navigationController and nbaApi gateway.
+ *  *  Each use case gets its own DAO, typed as its own DataAccessInterface.
  *  5. Each ViewModel has a public static final String VIEW_NAME (like LoginViewModel.VIEW_NAME).
  *  6. Use cases 2-5 are commented out so main compiles. Uncomment yours when your classes are merged.
  */
@@ -102,7 +102,7 @@ public class AppBuilder {
       new ApiClient(System.getenv("API_SPORTS_KEY")),
       dataDirectory.resolve("cache"),
       Duration.ofHours(12));
-    // The team DAO and the dedicated Match Statistics DAO share the cached NBA gateway.
+    // Team Stats and Predict Match both need getSeasonTeam, so they share this DAO.
     private final ApiTeamDataAccessObject nbaDataAccessObject = new ApiTeamDataAccessObject(nbaApi);
 
     // ===================== HOME PAGE =====================

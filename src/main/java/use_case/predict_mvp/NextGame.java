@@ -5,7 +5,6 @@ import java.time.LocalDate;
 /**
  * The next scheduled game between two selected teams.
  */
-
 public class NextGame {
 
     private final String homeTeam;
@@ -18,7 +17,15 @@ public class NextGame {
         this.date = date;
     }
 
-    public String getHomeTeam() { return homeTeam; }
-    public String getAwayTeam() { return awayTeam; }
-    public LocalDate getDate() { return date; }
+    public String getHomeTeam() {
+        return homeTeam;
+    }
+
+    public String getAwayTeam() {
+        return awayTeam;
+    }
+
+    public LocalDate getDate() {
+        return date;
+    }
 }

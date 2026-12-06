@@ -62,9 +62,11 @@ public class ComparePlayersInteractor implements ComparePlayersInputBoundary {
             PlayerSeasonAverages secondAverages = loadAverages(second, season);
 
             presenter.prepareSuccessView(compare(season, firstAverages, secondAverages));
-        } catch (LookupFailedException e) {
+        }
+        catch (LookupFailedException e) {
             presenter.prepareFailView(e.getMessage());
-        } catch (DataAccessException e) {
+        }
+        catch (DataAccessException e) {
             presenter.prepareFailView("Could not load data: " + e.getMessage());
         }
     }

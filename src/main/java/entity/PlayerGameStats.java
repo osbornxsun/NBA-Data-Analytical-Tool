@@ -58,31 +58,59 @@ public class PlayerGameStats {
         return points != null;
     }
 
-    public String getTeamName() { return teamName; }
+    public String getTeamName() {
+        return teamName;
+    }
 
-    public Double getMinutes() { return minutes; }
+    public Double getMinutes() {
+        return minutes;
+    }
 
-    public Integer getPoints() { return points; }
+    public Integer getPoints() {
+        return points;
+    }
 
-    public Integer getRebounds() { return rebounds; }
+    public Integer getRebounds() {
+        return rebounds;
+    }
 
-    public Integer getAssists() { return assists; }
+    public Integer getAssists() {
+        return assists;
+    }
 
-    public Integer getSteals() { return steals; }
+    public Integer getSteals() {
+        return steals;
+    }
 
-    public Integer getBlocks() { return blocks; }
+    public Integer getBlocks() {
+        return blocks;
+    }
 
-    public Integer getTurnovers() { return turnovers; }
+    public Integer getTurnovers() {
+        return turnovers;
+    }
 
-    public Integer getFieldGoalsMade() { return fieldGoalsMade; }
+    public Integer getFieldGoalsMade() {
+        return fieldGoalsMade;
+    }
 
-    public Integer getFieldGoalsAttempted() { return fieldGoalsAttempted; }
+    public Integer getFieldGoalsAttempted() {
+        return fieldGoalsAttempted;
+    }
 
-    public Integer getThreePointersMade() { return threePointersMade; }
+    public Integer getThreePointersMade() {
+        return threePointersMade;
+    }
 
-    public Integer getThreePointersAttempted() { return threePointersAttempted; }
+    public Integer getThreePointersAttempted() {
+        return threePointersAttempted;
+    }
 
-    public Integer getFreeThrowsMade() { return freeThrowsMade; }
+    public Integer getFreeThrowsMade() {
+        return freeThrowsMade;
+    }
 
-    public Integer getFreeThrowsAttempted() { return freeThrowsAttempted; }
+    public Integer getFreeThrowsAttempted() {
+        return freeThrowsAttempted;
+    }
 }

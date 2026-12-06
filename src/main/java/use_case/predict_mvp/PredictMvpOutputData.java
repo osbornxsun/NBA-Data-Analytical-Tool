@@ -28,12 +28,35 @@ public class PredictMvpOutputData {
         this.candidateNames = candidateNames;
     }
 
-    public String getHomeTeam() { return homeTeam; }
-    public String getAwayTeam() { return awayTeam; }
-    public LocalDate getGameDate() { return gameDate; }
-    public String getMvpName() { return mvpName; }
-    public String getMvpTeam() { return mvpTeam; }
-    public double getPointsPerGame() { return pointsPerGame; }
-    public int getGamesPlayed() { return gamesPlayed; }
-    public List<String> getCandidateNames() { return candidateNames; }
+    public String getHomeTeam() {
+        return homeTeam;
+    }
+
+    public String getAwayTeam() {
+        return awayTeam;
+    }
+
+    public LocalDate getGameDate() {
+        return gameDate;
+    }
+
+    public String getMvpName() {
+        return mvpName;
+    }
+
+    public String getMvpTeam() {
+        return mvpTeam;
+    }
+
+    public double getPointsPerGame() {
+        return pointsPerGame;
+    }
+
+    public int getGamesPlayed() {
+        return gamesPlayed;
+    }
+
+    public List<String> getCandidateNames() {
+        return candidateNames;
+    }
 }

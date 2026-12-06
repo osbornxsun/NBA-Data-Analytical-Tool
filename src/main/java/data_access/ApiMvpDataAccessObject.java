@@ -1,12 +1,5 @@
 package data_access;
 
-import entity.MvpCandidate;
-import org.json.JSONArray;
-import org.json.JSONObject;
-import use_case.DataAccessException;
-import use_case.predict_mvp.NextGame;
-import use_case.predict_mvp.PredictMvpDataAccessInterface;
-
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -15,6 +8,14 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import entity.MvpCandidate;
+import use_case.DataAccessException;
+import use_case.predict_mvp.NextGame;
+import use_case.predict_mvp.PredictMvpDataAccessInterface;
 
 /**
  * Loads teams, games and player statistics from API-NBA for the Predict MVP use case.
@@ -124,7 +125,7 @@ public class ApiMvpDataAccessObject implements PredictMvpDataAccessInterface {
         return candidates;
     }
 
-    /** True if the "min" field shows the player was on the court */
+    /** True if the "min" field shows the player was on the court. */
     private static boolean playedMinutes(Object min) {
         if (!(min instanceof String)) {
             return min instanceof Number && ((Number) min).doubleValue() > 0;
@@ -135,7 +136,8 @@ public class ApiMvpDataAccessObject implements PredictMvpDataAccessInterface {
         }
         try {
             return Double.parseDouble(text.split(":")[0]) > 0;
-        } catch (NumberFormatException e) {
+        }
+        catch (NumberFormatException e) {
             return false;
         }
     }

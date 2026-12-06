@@ -1,9 +1,13 @@
 package view;
 
-import interface_adapter.compare_players.ComparePlayersController;
-import interface_adapter.compare_players.ComparePlayersState;
-import interface_adapter.compare_players.ComparePlayersViewModel;
-import interface_adapter.compare_players.ComparePlayersViewModelListener;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.GridLayout;
+import java.util.function.Function;
+import java.util.function.Predicate;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
@@ -14,14 +18,11 @@ import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 import javax.swing.SwingWorker;
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.FlowLayout;
-import java.awt.Font;
-import java.awt.GridLayout;
-import java.util.function.Function;
-import java.util.function.Predicate;
+
+import interface_adapter.compare_players.ComparePlayersController;
+import interface_adapter.compare_players.ComparePlayersState;
+import interface_adapter.compare_players.ComparePlayersViewModel;
+import interface_adapter.compare_players.ComparePlayersViewModelListener;
 
 /**
  * The View for the Player Card Comparison use case.
@@ -126,7 +127,8 @@ public class ComparePlayersView extends JPanel implements ComparePlayersViewMode
         int season;
         try {
             season = Integer.parseInt(seasonText);
-        } catch (NumberFormatException ex) {
+        }
+        catch (NumberFormatException ex) {
             errorLabel.setText("Season must be a year, e.g. 2024 for the 2024-25 season.");
             return;
         }
@@ -154,7 +156,8 @@ public class ComparePlayersView extends JPanel implements ComparePlayersViewMode
     public void stateChanged() {
         if (SwingUtilities.isEventDispatchThread()) {
             render();
-        } else {
+        }
+        else {
             SwingUtilities.invokeLater(this::render);
         }
     }

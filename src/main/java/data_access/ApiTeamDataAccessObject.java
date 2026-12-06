@@ -1,14 +1,13 @@
 package data_access;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 import entity.SeasonTeam;
 import entity.SeasonTeamStats;
-import org.json.JSONArray;
-import org.json.JSONObject;
 import use_case.DataAccessException;
 import use_case.predict_match.PredictMatchDataAccessInterface;
 import use_case.teamstatsrepresentation.TeamStatsRepDataAccessInterface;
-
 
 public class ApiTeamDataAccessObject implements TeamStatsRepDataAccessInterface,
         PredictMatchDataAccessInterface {
@@ -25,7 +24,6 @@ public class ApiTeamDataAccessObject implements TeamStatsRepDataAccessInterface,
         // get team info by teamName
         String name = teamName.replace(" ", "%20");
         JSONArray teams = api.get("/teams?name=" + name);
-
 
         if (teams.isEmpty()) {
             return null;

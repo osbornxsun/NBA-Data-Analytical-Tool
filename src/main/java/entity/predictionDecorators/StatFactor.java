@@ -20,30 +20,33 @@ public enum StatFactor {
   DEFENSE("Steals + blocks", DefenseDecorator::new),
   HOME_COURT("Home-court advantage", HomeCourtDecorator::new);
 
-  private final String label;
-  private final UnaryOperator<MatchupModel> decorator;
+    private final String label;
+    private final UnaryOperator<MatchupModel> decorator;
 
-  StatFactor(String label, UnaryOperator<MatchupModel> decorator) {
-    this.label = label;
-    this.decorator = decorator;
-  }
+    StatFactor(String label, UnaryOperator<MatchupModel> decorator) {
+        this.label = label;
+        this.decorator = decorator;
+    }
 
-  public String getLabel() { return label; }
+    public String getLabel() {
+        return label;
+    }
 
-  public MatchupModel decorate(MatchupModel model) {
-    return decorator.apply(model);
-  }
+    public MatchupModel decorate(MatchupModel model) {
+        return decorator.apply(model);
+    }
 
-  /** Wraps a BaselineModel with every selected factor, in order.
+    /**
+     * Wraps a BaselineModel with every selected factor, in order.
    */
-  public static MatchupModel buildModel(Collection<StatFactor> selected) {
-    MatchupModel model = new BaselineModel();
-    if (selected == null || selected.isEmpty()) {
-      return model;
+    public static MatchupModel buildModel(Collection<StatFactor> selected) {
+        MatchupModel model = new BaselineModel();
+        if (selected == null || selected.isEmpty()) {
+            return model;
+        }
+        for (StatFactor factor : EnumSet.copyOf(selected)) {
+            model = factor.decorate(model);
+        }
+        return model;
     }
-    for (StatFactor factor : EnumSet.copyOf(selected)) {
-      model = factor.decorate(model);
-    }
-    return model;
-  }
 }

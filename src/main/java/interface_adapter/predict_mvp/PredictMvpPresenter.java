@@ -1,10 +1,10 @@
 package interface_adapter.predict_mvp;
 
-import use_case.predict_mvp.PredictMvpOutputBoundary;
-import use_case.predict_mvp.PredictMvpOutputData;
-
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
+
+import use_case.predict_mvp.PredictMvpOutputBoundary;
+import use_case.predict_mvp.PredictMvpOutputData;
 
 /**
  * Turns the raw values in {@link PredictMvpOutputData} into display-ready text,

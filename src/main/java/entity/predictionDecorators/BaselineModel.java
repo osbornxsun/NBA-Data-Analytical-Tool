@@ -8,13 +8,13 @@ import entity.SeasonTeamStats;
  */
 public class BaselineModel implements MatchupModel {
 
-  @Override
+    @Override
   public double predictMargin(SeasonTeamStats home, SeasonTeamStats away) {
-    return 0.0;
-  }
+        return 0.0;
+    }
 
-  @Override
+    @Override
   public String describe() {
-    return "Baseline";
-  }
+        return "Baseline";
+    }
 }

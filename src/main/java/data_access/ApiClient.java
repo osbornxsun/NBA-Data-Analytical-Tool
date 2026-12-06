@@ -1,16 +1,16 @@
 package data_access;
 
-import org.json.JSONArray;
-import org.json.JSONObject;
-import use_case.DataAccessException;
-
 import java.io.IOException;
 import java.net.URI;
-import java.time.Duration;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.time.Duration;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import use_case.DataAccessException;
 
 /**
  * Sends requests to API-NBA (api-sports.io). Shared by all DAOs that use this API.
@@ -66,11 +66,13 @@ public class ApiClient implements ApiGateway{
                 throw reportFailure("HTTP " + response.statusCode() + ": " + category);
             }
             return json.getJSONArray("response");
-        } catch (InterruptedException exception) {
+        }
+        catch (InterruptedException exception) {
             Thread.currentThread().interrupt();
             System.err.println("NBA API lookup interrupted.");
             throw new DataAccessException("NBA lookup was interrupted.", exception);
-        } catch (IOException | RuntimeException exception) {
+        }
+        catch (IOException | RuntimeException exception) {
             System.err.println("NBA API lookup failed: " + exception.getClass().getSimpleName());
             throw new DataAccessException("Could not load data from the API.", exception);
         }

@@ -10,17 +10,23 @@ import entity.SeasonTeamStats;
  */
 public class PointDifferentialDecorator extends StatDifferentialDecorator {
 
-  static final double PLUS_MINUS_SCALE = 1.0;
+    static final double PLUS_MINUS_SCALE = 1.0;
 
-  public PointDifferentialDecorator(MatchupModel wrapped) { super(wrapped); }
+    public PointDifferentialDecorator(MatchupModel wrapped) {
+        super(wrapped);
+    }
 
-  @Override
+    @Override
   protected Double extract(SeasonTeamStats s) {
-    Double perGame = perGame(s.getPlusMinus(), s);
-    return perGame == null ? null : perGame / PLUS_MINUS_SCALE;
-  }
+        Double perGame = perGame(s.getPlusMinus(), s);
+        return perGame == null ? null : perGame / PLUS_MINUS_SCALE;
+    }
 
   // Like the Simple Rating System: expected margin = marginA - marginB (+ home court).
-  @Override protected double weight() { return 1.0; }
-  @Override protected String label() { return "Point differential"; }
+    @Override protected double weight() {
+        return 1.0;
+    }
+    @Override protected String label() {
+        return "Point differential";
+    }
 }

@@ -26,10 +26,24 @@ public class MvpCandidate {
         this.gamesPlayed = gamesPlayed;
     }
 
-    public int getPlayerId() { return playerId; }
-    public String getPlayerName() { return playerName; }
-    public String getTeamName() { return teamName; }
-    public double getPointsPerGame() { return pointsPerGame; }
-    public int getGamesPlayed() { return gamesPlayed; }
+    public int getPlayerId() {
+        return playerId;
+    }
+
+    public String getPlayerName() {
+        return playerName;
+    }
+
+    public String getTeamName() {
+        return teamName;
+    }
+
+    public double getPointsPerGame() {
+        return pointsPerGame;
+    }
+
+    public int getGamesPlayed() {
+        return gamesPlayed;
+    }
 
 }

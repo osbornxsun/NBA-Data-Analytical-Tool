@@ -1,9 +1,9 @@
 package view;
 
-import interface_adapter.predict_mvp.PredictMvpController;
-import interface_adapter.predict_mvp.PredictMvpState;
-import interface_adapter.predict_mvp.PredictMvpViewModel;
-import interface_adapter.predict_mvp.PredictMvpViewModelListener;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.FlowLayout;
+import java.awt.Font;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
@@ -11,10 +11,11 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.FlowLayout;
-import java.awt.Font;
+
+import interface_adapter.predict_mvp.PredictMvpController;
+import interface_adapter.predict_mvp.PredictMvpState;
+import interface_adapter.predict_mvp.PredictMvpViewModel;
+import interface_adapter.predict_mvp.PredictMvpViewModelListener;
 
 /**
  * The View for the Predict MVP use case.

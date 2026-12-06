@@ -12,32 +12,32 @@ import entity.SeasonTeamStats;
  */
 public abstract class StatDifferentialDecorator extends ModelDecorator {
 
-  protected StatDifferentialDecorator(MatchupModel wrapped) {
-    super(wrapped);
-  }
+    protected StatDifferentialDecorator(MatchupModel wrapped) {
+        super(wrapped);
+    }
 
-  @Override
+    @Override
   protected final double contribution(SeasonTeamStats home, SeasonTeamStats away) {
-    Double homeValue = extract(home);
-    Double awayValue = extract(away);
-    if (homeValue == null || awayValue == null) {
-      return 0.0;
+        Double homeValue = extract(home);
+        Double awayValue = extract(away);
+        if (homeValue == null || awayValue == null) {
+            return 0.0;
+        }
+        return weight() * (homeValue - awayValue);
     }
-    return weight() * (homeValue - awayValue);
-  }
 
-  /** The value for one team, or null if unavailable. */
-  protected abstract Double extract(SeasonTeamStats stats);
+    /** The value for one team, or null if unavailable. */
+    protected abstract Double extract(SeasonTeamStats stats);
 
-  /** Points of margin per unit of difference in the statistic. */
-  protected abstract double weight();
+    /** Points of margin per unit of difference in the statistic. */
+    protected abstract double weight();
 
-  /** Converts a season total into a per-game value; null if it can't be computed. */
-  protected static Double perGame(Integer total, SeasonTeamStats stats) {
-    Integer games = stats.getGamesPlayed();
-    if (total == null || games == null || games == 0) {
-      return null;
+    /** Converts a season total into a per-game value; null if it can't be computed. */
+    protected static Double perGame(Integer total, SeasonTeamStats stats) {
+        Integer games = stats.getGamesPlayed();
+        if (total == null || games == null || games == 0) {
+            return null;
+        }
+        return (double) total / games;
     }
-    return (double) total / games;
-  }
 }

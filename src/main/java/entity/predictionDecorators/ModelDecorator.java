@@ -8,28 +8,28 @@ import entity.SeasonTeamStats;
  */
 public abstract class ModelDecorator implements MatchupModel {
 
-  private final MatchupModel wrapped;
+    private final MatchupModel wrapped;
 
-  protected ModelDecorator(MatchupModel wrapped) {
-    if (wrapped == null) {
-      throw new IllegalArgumentException("Wrapped model cannot be null");
+    protected ModelDecorator(MatchupModel wrapped) {
+        if (wrapped == null) {
+            throw new IllegalArgumentException("Wrapped model cannot be null");
+        }
+        this.wrapped = wrapped;
     }
-    this.wrapped = wrapped;
-  }
 
-  @Override
+    @Override
   public double predictMargin(SeasonTeamStats home, SeasonTeamStats away) {
-    return wrapped.predictMargin(home, away) + contribution(home, away);
-  }
+        return wrapped.predictMargin(home, away) + contribution(home, away);
+    }
 
-  @Override
+    @Override
   public String describe() {
-    return wrapped.describe() + " + " + label();
-  }
+        return wrapped.describe() + " + " + label();
+    }
 
-  /** Points this decorator adds to (or removes from) the home team's margin. */
-  protected abstract double contribution(SeasonTeamStats home, SeasonTeamStats away);
+    /** Points this decorator adds to (or removes from) the home team's margin. */
+    protected abstract double contribution(SeasonTeamStats home, SeasonTeamStats away);
 
-  /** Short name shown in describe(). */
-  protected abstract String label();
+    /** Short name shown in describe(). */
+    protected abstract String label();
 }

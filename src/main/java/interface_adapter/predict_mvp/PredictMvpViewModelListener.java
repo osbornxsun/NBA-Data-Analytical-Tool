@@ -3,7 +3,6 @@ package interface_adapter.predict_mvp;
 /**
  * Listener for changes to the PredictMvpViewModel.
  */
-
 public interface PredictMvpViewModelListener {
 
     /**

@@ -8,14 +8,18 @@ import entity.SeasonTeamStats;
  */
 public class HomeCourtDecorator extends ModelDecorator {
 
-  static final double HOME_COURT_POINTS = 2.5;
+    static final double HOME_COURT_POINTS = 2.5;
 
-  public HomeCourtDecorator(MatchupModel wrapped) { super(wrapped); }
+    public HomeCourtDecorator(MatchupModel wrapped) {
+        super(wrapped);
+    }
 
-  @Override
+    @Override
   protected double contribution(SeasonTeamStats home, SeasonTeamStats away) {
-    return HOME_COURT_POINTS;
-  }
+        return HOME_COURT_POINTS;
+    }
 
-  @Override protected String label() { return "Home court"; }
+    @Override protected String label() {
+        return "Home court";
+    }
 }

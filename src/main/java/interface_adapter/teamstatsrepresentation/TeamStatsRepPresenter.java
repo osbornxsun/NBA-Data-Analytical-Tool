@@ -17,11 +17,9 @@ public class TeamStatsRepPresenter implements TeamStatsRepOutputBoundary {
 
     private final TeamStatsRepViewModel viewModel;
 
-
     public TeamStatsRepPresenter(TeamStatsRepViewModel viewModel) {
         this.viewModel = viewModel;
     }
-
 
     @Override
     public void prepareSuccessView(TeamStatsRepOutputData outputData) {

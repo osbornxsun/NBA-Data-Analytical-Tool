@@ -3,7 +3,6 @@ package interface_adapter.teamstatsrepresentation;
 import java.util.ArrayList;
 import java.util.List;
 
-
 public class TeamStatsRepViewModel {
 
     public static final String TITLE_LABEL = "Team Season Statistics";

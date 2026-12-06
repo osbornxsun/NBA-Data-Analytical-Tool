@@ -1,10 +1,15 @@
 package entity;
 
-import java.util.List;
-import java.util.Collections;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
-/** Away and home totals, with points in period order. */
+/**
+ * Away and home totals, with points in period order.
+ *
+ * @param away box score for the visiting team
+ * @param home box score for the home team
+ */
 public record BoxScore(Team away, Team home) {
     public BoxScore {
         if (away.periodScores().size() != home.periodScores().size()) {

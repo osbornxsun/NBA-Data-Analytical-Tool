@@ -1,10 +1,11 @@
 package view;
 
-import interface_adapter.ViewManagerModel;
-import interface_adapter.ViewManagerModelListener;
+import java.awt.CardLayout;
 
 import javax.swing.JPanel;
-import java.awt.CardLayout;
+
+import interface_adapter.ViewManagerModel;
+import interface_adapter.ViewManagerModelListener;
 
 /**
  * Listens to the ViewManagerModel and shows the matching card (view) in the CardLayout.

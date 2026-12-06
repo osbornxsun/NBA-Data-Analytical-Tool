@@ -7,5 +7,4 @@ public interface TeamStatsRepDataAccessInterface {
 
     SeasonTeam getSeasonTeam(String teamName, int season) throws DataAccessException;
 
-
 }

@@ -1,12 +1,12 @@
 package interface_adapter.match_statistics;
 
-import use_case.match_statistics.CompletedGameOutputData;
-
 import java.beans.PropertyChangeListener;
 import java.beans.PropertyChangeSupport;
 import java.util.List;
 import java.util.Optional;
+
 import entity.BoxScore;
+import use_case.match_statistics.CompletedGameOutputData;
 
 /** Holds the rows and message displayed by the Match Statistics view. */
 public final class MatchStatisticsViewModel {
@@ -24,13 +24,24 @@ public final class MatchStatisticsViewModel {
         return message;
     }
 
-    public void setResult(List<CompletedGameOutputData> games, String message) {
+    /**
+     * Publishes search results and clears the previous box score.
+     *
+     * @param completedGames completed games to display
+     * @param statusMessage message to display alongside the results
+     */
+    public void setResult(List<CompletedGameOutputData> completedGames, String statusMessage) {
         boxScore = Optional.empty();
-        this.games = List.copyOf(games);
-        this.message = message;
-        changes.firePropertyChange("result", null, this.games);
+        games = List.copyOf(completedGames);
+        message = statusMessage;
+        changes.firePropertyChange("result", null, games);
     }
 
+    /**
+     * Registers a listener for search and box-score updates.
+     *
+     * @param listener listener to notify when the display state changes
+     */
     public void addPropertyChangeListener(PropertyChangeListener listener) {
         changes.addPropertyChangeListener(listener);
     }
@@ -39,9 +50,15 @@ public final class MatchStatisticsViewModel {
         return boxScore;
     }
 
-    public void setBoxScore(Optional<BoxScore> score, String message) {
+    /**
+     * Publishes the selected game's box score and status message.
+     *
+     * @param score box score to display, or an empty result to clear the statistics
+     * @param statusMessage message to display alongside the statistics
+     */
+    public void setBoxScore(Optional<BoxScore> score, String statusMessage) {
         boxScore = score;
-        this.message = message;
+        message = statusMessage;
         changes.firePropertyChange("boxScore", null, score);
     }
 }

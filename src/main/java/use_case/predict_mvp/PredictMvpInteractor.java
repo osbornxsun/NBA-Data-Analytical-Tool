@@ -1,20 +1,19 @@
 package use_case.predict_mvp;
 
-import entity.MvpCandidate;
-import entity.MvpPrediction;
-import use_case.DataAccessException;
-
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Random;
+
+import entity.MvpCandidate;
+import entity.MvpPrediction;
+import use_case.DataAccessException;
 
 /**
  * Predict MVP use case: finds the next game between two teams, takes the
  * top 2 scorers from each team, and picks one of
  * those 4 players at random as the predicted MVP.
  */
-
 public class PredictMvpInteractor implements PredictMvpInputBoundary {
 
     /** How many top scorers are taken from each team. */
@@ -84,7 +83,8 @@ public class PredictMvpInteractor implements PredictMvpInputBoundary {
                     game.getHomeTeam(), game.getAwayTeam(), game.getDate(), mvp, candidates);
             presenter.prepareSuccessView(toOutputData(prediction));
 
-        } catch (DataAccessException e) {
+        }
+        catch (DataAccessException e) {
             presenter.prepareFailView("Could not load data: " + e.getMessage());
         }
     }

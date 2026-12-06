@@ -12,9 +12,9 @@ import entity.SeasonTeamStats;
  */
 public interface MatchupModel {
 
-  /** Expected home-team margin in points. */
-  double predictMargin(SeasonTeamStats home, SeasonTeamStats away);
+    /** Expected home-team margin in points. */
+    double predictMargin(SeasonTeamStats home, SeasonTeamStats away);
 
-  /** Human-readable list of the factors this model uses, e.g. "Baseline + FG% + Turnovers". */
-  String describe();
+    /** Human-readable list of the factors this model uses, e.g. "Baseline + FG% + Turnovers". */
+    String describe();
 }

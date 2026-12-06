@@ -8,10 +8,11 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
-import entity.Player;
-import entity.PlayerGameStats;
 import org.json.JSONArray;
 import org.json.JSONObject;
+
+import entity.Player;
+import entity.PlayerGameStats;
 import use_case.DataAccessException;
 import use_case.compare_players.ComparePlayersDataAccessInterface;
 
@@ -120,7 +121,8 @@ public class ApiPlayerDataAccessObject implements ComparePlayersDataAccessInterf
                 return Integer.parseInt(parts[0]) + Integer.parseInt(parts[1]) / 60.0;
             }
             return Double.parseDouble(text);
-        } catch (NumberFormatException | ArrayIndexOutOfBoundsException e) {
+        }
+        catch (NumberFormatException | ArrayIndexOutOfBoundsException e) {
             return null;
         }
     }
@@ -136,7 +138,8 @@ public class ApiPlayerDataAccessObject implements ComparePlayersDataAccessInterf
         }
         try {
             return Integer.parseInt(raw.toString().trim());
-        } catch (NumberFormatException e) {
+        }
+        catch (NumberFormatException e) {
             return null;
         }
     }

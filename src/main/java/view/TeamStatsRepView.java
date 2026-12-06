@@ -1,9 +1,9 @@
 package view;
 
-import interface_adapter.teamstatsrepresentation.TeamStatsRepController;
-import interface_adapter.teamstatsrepresentation.TeamStatsRepState;
-import interface_adapter.teamstatsrepresentation.TeamStatsRepViewModel;
-import interface_adapter.teamstatsrepresentation.TeamStatsRepViewModelListener;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.FlowLayout;
+import java.awt.Font;
 
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
@@ -14,10 +14,11 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.FlowLayout;
-import java.awt.Font;
+
+import interface_adapter.teamstatsrepresentation.TeamStatsRepController;
+import interface_adapter.teamstatsrepresentation.TeamStatsRepState;
+import interface_adapter.teamstatsrepresentation.TeamStatsRepViewModel;
+import interface_adapter.teamstatsrepresentation.TeamStatsRepViewModelListener;
 
 /**
  * The View for the Team Stats Representation use case.
@@ -47,7 +48,6 @@ public class TeamStatsRepView extends JPanel implements TeamStatsRepViewModelLis
                 }
             };
     private final JTable statsTable = new JTable(tableModel);
-
 
     /**
      * Creates the view and registers it as a listener on the view model.
@@ -110,14 +110,14 @@ public class TeamStatsRepView extends JPanel implements TeamStatsRepViewModelLis
         int season;
         try {
             season = Integer.parseInt(seasonText);
-        } catch (NumberFormatException ex) {
+        }
+        catch (NumberFormatException ex) {
             errorLabel.setText("Season must be a year, e.g. 2023.");
             return;
         }
 
         controller.execute(teamName, season);
     }
-
 
     /**
      * Redraws the view from the current state.

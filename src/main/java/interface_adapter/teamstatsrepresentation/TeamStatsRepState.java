@@ -12,25 +12,37 @@ public class TeamStatsRepState {
     private List<String[]> rows = new ArrayList<>();
     private String errorMessage;
 
-    public String getTitle() { return title; }
+    public String getTitle() {
+        return title;
+    }
 
-    public void setTitle(String title) { this.title = title; }
+    public void setTitle(String title) {
+        this.title = title;
+    }
 
     /**
      * Returns the table rows; each row is {label, value}.
      *
      * @return the rows in display order
      */
-    public List<String[]> getRows() { return rows; }
+    public List<String[]> getRows() {
+        return rows;
+    }
 
-    public void setRows(List<String[]> rows) { this.rows = rows; }
+    public void setRows(List<String[]> rows) {
+        this.rows = rows;
+    }
 
     /**
      * Returns the error message, or null if the last lookup succeeded.
      *
      * @return the error message or null
      */
-    public String getErrorMessage() { return errorMessage; }
+    public String getErrorMessage() {
+        return errorMessage;
+    }
 
-    public void setErrorMessage(String errorMessage) { this.errorMessage = errorMessage; }
+    public void setErrorMessage(String errorMessage) {
+        this.errorMessage = errorMessage;
+    }
 }

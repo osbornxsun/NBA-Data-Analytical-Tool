@@ -5,10 +5,10 @@ import java.util.List;
 
 import entity.Stat;
 import use_case.compare_players.ComparePlayersOutputBoundary;
-import use_case.compare_players.ComparePlayersOutputData;
 import use_case.compare_players.ComparePlayersOutputData.Leader;
 import use_case.compare_players.ComparePlayersOutputData.PlayerCard;
 import use_case.compare_players.ComparePlayersOutputData.StatComparison;
+import use_case.compare_players.ComparePlayersOutputData;
 
 /**
  * Turns the comparison into display-ready text (labels, one decimal place,

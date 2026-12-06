@@ -1,8 +1,10 @@
 package view;
 
-import interface_adapter.match_statistics.MatchStatisticsController;
-import interface_adapter.match_statistics.MatchStatisticsViewModel;
-import use_case.match_statistics.CompletedGameOutputData;
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+import java.awt.GridLayout;
+import java.util.Map;
+import java.util.concurrent.ExecutionException;
 
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -14,15 +16,17 @@ import javax.swing.ListSelectionModel;
 import javax.swing.SwingUtilities;
 import javax.swing.SwingWorker;
 import javax.swing.table.DefaultTableModel;
-import java.awt.BorderLayout;
-import java.awt.FlowLayout;
-import java.awt.GridLayout;
-import java.util.Map;
-import java.util.concurrent.ExecutionException;
+
+import interface_adapter.match_statistics.MatchStatisticsController;
+import interface_adapter.match_statistics.MatchStatisticsViewModel;
+import use_case.match_statistics.CompletedGameOutputData;
 
 /** Lets the user find completed games for a selected team and season. */
 public final class MatchStatisticsView extends JPanel {
     private static final int GAME_ID_COLUMN = 3;
+    private static final int LAYOUT_GAP = 8;
+    private static final int REGULATION_PERIODS = 4;
+    private static final Integer[] DEFAULT_SEASONS = {2024, 2023, 2022, };
 
     // API-NBA v2 /teams?league=standard, restricted to NBA franchises.
     private static final Map<String, Integer> TEAM_IDS = Map.ofEntries(
@@ -76,7 +80,7 @@ public final class MatchStatisticsView extends JPanel {
     };
 
     public MatchStatisticsView(MatchStatisticsViewModel viewModel) {
-        this(viewModel, TEAM_IDS, new Integer[]{2024, 2023, 2022});
+        this(viewModel, TEAM_IDS, DEFAULT_SEASONS);
     }
 
     public MatchStatisticsView(MatchStatisticsController controller,
@@ -89,7 +93,7 @@ public final class MatchStatisticsView extends JPanel {
 
     private MatchStatisticsView(MatchStatisticsViewModel viewModel, Map<String, Integer> teamIds,
                                 Integer[] seasons) {
-        super(new BorderLayout(8, 8));
+        super(new BorderLayout(LAYOUT_GAP, LAYOUT_GAP));
         this.viewModel = viewModel;
         this.teamIds = Map.copyOf(teamIds);
 
@@ -145,13 +149,19 @@ public final class MatchStatisticsView extends JPanel {
                     ? this::refreshStatistics : this::refresh;
             if (SwingUtilities.isEventDispatchThread()) {
                 update.run();
-            } else {
+            }
+            else {
                 SwingUtilities.invokeLater(update);
             }
         });
         refresh();
     }
 
+    /**
+     * Connects the controller and enables search when the selections are available.
+     *
+     * @param controller controller that handles user requests
+     */
     public void setController(MatchStatisticsController controller) {
         this.controller = java.util.Objects.requireNonNull(controller);
         findButton.setEnabled(teamBox.getItemCount() > 0 && seasonBox.getItemCount() > 0);
@@ -183,12 +193,15 @@ public final class MatchStatisticsView extends JPanel {
             protected void done() {
                 try {
                     get();
-                } catch (InterruptedException exception) {
+                }
+                catch (InterruptedException exception) {
                     Thread.currentThread().interrupt();
                     messageLabel.setText("Game lookup was interrupted.");
-                } catch (ExecutionException exception) {
+                }
+                catch (ExecutionException exception) {
                     messageLabel.setText("Could not load games. Please try again.");
-                } finally {
+                }
+                finally {
                     setSearchControlsEnabled(true);
                 }
             }
@@ -209,7 +222,7 @@ public final class MatchStatisticsView extends JPanel {
                     game.date(),
                     game.awayTeamName(),
                     game.homeTeamName(),
-                    game.gameId()
+                    game.gameId(),
             });
         }
 
@@ -224,7 +237,11 @@ public final class MatchStatisticsView extends JPanel {
             addStatRow("Team", away.name(), home.name());
             addStatRow("Final score", away.finalScore(), home.finalScore());
             for (int i = 0; i < away.periodScores().size(); i++) {
-                String period = i < 4 ? "Q" + (i + 1) : "OT" + (i - 3);
+                int periodNumber = i + 1;
+                String period = "Q" + periodNumber;
+                if (periodNumber > REGULATION_PERIODS) {
+                    period = "OT" + (periodNumber - REGULATION_PERIODS);
+                }
                 addStatRow(period, away.periodScores().get(i), home.periodScores().get(i));
             }
             addStatRow("Rebounds", away.rebounds(), home.rebounds());

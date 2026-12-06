@@ -33,18 +33,26 @@ public class ComparePlayersOutputData {
         this.comparisons = List.copyOf(comparisons);
     }
 
-    public int getSeason() { return season; }
+    public int getSeason() {
+        return season;
+    }
 
-    public PlayerCard getFirstPlayer() { return firstPlayer; }
+    public PlayerCard getFirstPlayer() {
+        return firstPlayer;
+    }
 
-    public PlayerCard getSecondPlayer() { return secondPlayer; }
+    public PlayerCard getSecondPlayer() {
+        return secondPlayer;
+    }
 
     /**
      * Returns one comparison per stat, in display order.
      *
      * @return the stat comparisons
      */
-    public List<StatComparison> getComparisons() { return comparisons; }
+    public List<StatComparison> getComparisons() {
+        return comparisons;
+    }
 
     /** The header of one player card. */
     public static class PlayerCard {
@@ -58,16 +66,22 @@ public class ComparePlayersOutputData {
             this.gamesPlayed = gamesPlayed;
         }
 
-        public String getName() { return name; }
+        public String getName() {
+            return name;
+        }
 
         /**
          * Returns the player's team that season, or null if unknown.
          *
          * @return the team name or null
          */
-        public String getTeamName() { return teamName; }
+        public String getTeamName() {
+            return teamName;
+        }
 
-        public int getGamesPlayed() { return gamesPlayed; }
+        public int getGamesPlayed() {
+            return gamesPlayed;
+        }
     }
 
     /** Both players' values for one stat. Values are null when unavailable. */
@@ -84,12 +98,20 @@ public class ComparePlayersOutputData {
             this.leader = leader;
         }
 
-        public Stat getStat() { return stat; }
+        public Stat getStat() {
+            return stat;
+        }
 
-        public Double getFirstValue() { return firstValue; }
+        public Double getFirstValue() {
+            return firstValue;
+        }
 
-        public Double getSecondValue() { return secondValue; }
+        public Double getSecondValue() {
+            return secondValue;
+        }
 
-        public Leader getLeader() { return leader; }
+        public Leader getLeader() {
+            return leader;
+        }
     }
 }

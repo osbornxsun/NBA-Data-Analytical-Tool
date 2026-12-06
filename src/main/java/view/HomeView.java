@@ -1,7 +1,8 @@
 package view;
 
-import interface_adapter.home.HomeViewModel;
-import interface_adapter.navigation.NavigationController;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.Font;
 
 import javax.swing.BorderFactory;
 import javax.swing.Box;
@@ -9,9 +10,9 @@ import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import java.awt.Component;
-import java.awt.Dimension;
-import java.awt.Font;
+
+import interface_adapter.home.HomeViewModel;
+import interface_adapter.navigation.NavigationController;
 
 /**
  * Home page: a title plus one button per use case.

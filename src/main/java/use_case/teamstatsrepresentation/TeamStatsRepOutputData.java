@@ -91,33 +91,115 @@ public class TeamStatsRepOutputData {
     }
 
         // methods
-    public String getTeamName() { return teamName; }
-    public int getSeason() { return season; }
-    public Integer getGamesPlayed() { return gamesPlayed; }
-    public Integer getPoints() { return points; }
-    public Integer getFastBreakPoints() { return fastBreakPoints; }
-    public Integer getPointsInPaint() { return pointsInPaint; }
-    public Integer getPointsOffTurnovers() { return pointsOffTurnovers; }
-    public Integer getSecondChancePoints() { return secondChancePoints; }
-    public Integer getFieldGoalsMade() { return fieldGoalsMade; }
-    public Integer getFieldGoalsAttempted() { return fieldGoalsAttempted; }
-    public Double getFieldGoalPercent() { return fieldGoalPercent; }
-    public Integer getFreeThrowsMade() { return freeThrowsMade; }
-    public Integer getFreeThrowsAttempted() { return freeThrowsAttempted; }
-    public Double getFreeThrowPercent() { return freeThrowPercent; }
-    public Integer getThreePointersMade() { return threePointersMade; }
-    public Integer getThreePointersAttempted() { return threePointersAttempted; }
-    public Double getThreePointPercent() { return threePointPercent; }
-    public Integer getOffensiveRebounds() { return offensiveRebounds; }
-    public Integer getDefensiveRebounds() { return defensiveRebounds; }
-    public Integer getTotalRebounds() { return totalRebounds; }
-    public Integer getAssists() { return assists; }
-    public Integer getPersonalFouls() { return personalFouls; }
-    public Integer getSteals() { return steals; }
-    public Integer getTurnovers() { return turnovers; }
-    public Integer getBlocks() { return blocks; }
-    public Integer getPlusMinus() { return plusMinus; }
-    public Integer getBiggestLead() { return biggestLead; }
-    public Integer getLongestRun() { return longestRun; }
-}
+    public String getTeamName() {
+        return teamName;
+    }
 
+    public int getSeason() {
+        return season;
+    }
+
+    public Integer getGamesPlayed() {
+        return gamesPlayed;
+    }
+
+    public Integer getPoints() {
+        return points;
+    }
+
+    public Integer getFastBreakPoints() {
+        return fastBreakPoints;
+    }
+
+    public Integer getPointsInPaint() {
+        return pointsInPaint;
+    }
+
+    public Integer getPointsOffTurnovers() {
+        return pointsOffTurnovers;
+    }
+
+    public Integer getSecondChancePoints() {
+        return secondChancePoints;
+    }
+
+    public Integer getFieldGoalsMade() {
+        return fieldGoalsMade;
+    }
+
+    public Integer getFieldGoalsAttempted() {
+        return fieldGoalsAttempted;
+    }
+
+    public Double getFieldGoalPercent() {
+        return fieldGoalPercent;
+    }
+
+    public Integer getFreeThrowsMade() {
+        return freeThrowsMade;
+    }
+
+    public Integer getFreeThrowsAttempted() {
+        return freeThrowsAttempted;
+    }
+
+    public Double getFreeThrowPercent() {
+        return freeThrowPercent;
+    }
+
+    public Integer getThreePointersMade() {
+        return threePointersMade;
+    }
+
+    public Integer getThreePointersAttempted() {
+        return threePointersAttempted;
+    }
+
+    public Double getThreePointPercent() {
+        return threePointPercent;
+    }
+
+    public Integer getOffensiveRebounds() {
+        return offensiveRebounds;
+    }
+
+    public Integer getDefensiveRebounds() {
+        return defensiveRebounds;
+    }
+
+    public Integer getTotalRebounds() {
+        return totalRebounds;
+    }
+
+    public Integer getAssists() {
+        return assists;
+    }
+
+    public Integer getPersonalFouls() {
+        return personalFouls;
+    }
+
+    public Integer getSteals() {
+        return steals;
+    }
+
+    public Integer getTurnovers() {
+        return turnovers;
+    }
+
+    public Integer getBlocks() {
+        return blocks;
+    }
+
+    public Integer getPlusMinus() {
+        return plusMinus;
+    }
+
+    public Integer getBiggestLead() {
+        return biggestLead;
+    }
+
+    public Integer getLongestRun() {
+        return longestRun;
+    }
+}

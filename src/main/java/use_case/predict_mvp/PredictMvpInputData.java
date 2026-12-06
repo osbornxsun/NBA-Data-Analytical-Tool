@@ -10,6 +10,11 @@ public class PredictMvpInputData {
         this.teamName2 = teamName2;
     }
 
-    String getTeamName1() { return teamName1; }
-    String getTeamName2() { return teamName2; }
+    String getTeamName1() {
+        return teamName1;
+    }
+
+    String getTeamName2() {
+        return teamName2;
+    }
 }

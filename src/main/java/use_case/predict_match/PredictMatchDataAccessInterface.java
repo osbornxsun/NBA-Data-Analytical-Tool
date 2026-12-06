@@ -11,9 +11,9 @@ import use_case.DataAccessException;
  */
 public interface PredictMatchDataAccessInterface {
 
-  /**
-   * @return the team's season, or null if no team has that name
-   * @throws DataAccessException if the API could not be reached or reported an error
+    /**
+     * @return the team's season, or null if no team has that name
+     * @throws DataAccessException if the API could not be reached or reported an error
    */
-  SeasonTeam getSeasonTeam(String teamName, int season) throws DataAccessException;
+    SeasonTeam getSeasonTeam(String teamName, int season) throws DataAccessException;
 }

@@ -27,7 +27,6 @@ import use_case.teamstatsrepresentation.TeamStatsRepInteractor;
 import use_case.teamstatsrepresentation.TeamStatsRepOutputBoundary;
 import view.TeamStatsRepView;
 
-
 // ===== Use case 2: Predict Match Outcome (Shivanshu) =====
 import data_access.FilePredictionHistoryDataAccessObject;
 import interface_adapter.predict_match.PredictMatchController;
@@ -103,9 +102,9 @@ public class AppBuilder {
     // The real ApiClient is wrapped in a file cache: repeat requests are answered from disk for 12 hours, which saves
     // the free plan's 100 requests/day for every use case.
     private final ApiGateway nbaApi = new CachingApiGateway(
-      new ApiClient(System.getenv("API_SPORTS_KEY")),
-      dataDirectory.resolve("cache"),
-      Duration.ofHours(12));
+        new ApiClient(System.getenv("API_SPORTS_KEY")),
+        dataDirectory.resolve("cache"),
+        Duration.ofHours(12));
     // Team Stats and Predict Match both need getSeasonTeam, so they share this DAO.
     private final ApiTeamDataAccessObject nbaDataAccessObject = new ApiTeamDataAccessObject(nbaApi);
 
@@ -122,7 +121,7 @@ public class AppBuilder {
     private PredictMatchViewModel predictMatchViewModel;
     private PredictMatchView predictMatchView;
     private final FilePredictionHistoryDataAccessObject predictionHistoryDataAccessObject =
-      new FilePredictionHistoryDataAccessObject(dataDirectory.resolve("predictions.json"));
+        new FilePredictionHistoryDataAccessObject(dataDirectory.resolve("predictions.json"));
 
     // Use case 3: Predict Next Matchup MVP (Quinton)
     private PredictMvpViewModel predictMvpViewModel;
@@ -172,7 +171,7 @@ public class AppBuilder {
         predictMatchViewModel = new PredictMatchViewModel(options);
         predictMatchView = new PredictMatchView(predictMatchViewModel);
         cardPanel.add(new PageWithBackButton(predictMatchView, navigationController),
-          PredictMatchViewModel.VIEW_NAME);
+            PredictMatchViewModel.VIEW_NAME);
         homeView.addNavigationButton("Predict Match Outcome", PredictMatchViewModel.VIEW_NAME);
         return this;
     }

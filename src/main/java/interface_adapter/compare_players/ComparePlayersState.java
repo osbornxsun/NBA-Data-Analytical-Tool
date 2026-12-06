@@ -14,40 +14,60 @@ public class ComparePlayersState {
     private List<StatRow> rows = new ArrayList<>();
     private String errorMessage;
 
-    public String getTitle() { return title; }
+    public String getTitle() {
+        return title;
+    }
 
-    public void setTitle(String title) { this.title = title; }
+    public void setTitle(String title) {
+        this.title = title;
+    }
 
     /**
      * Returns the first player's card header, or null when there are no cards to show.
      *
      * @return the header or null
      */
-    public CardHeader getFirstCard() { return firstCard; }
+    public CardHeader getFirstCard() {
+        return firstCard;
+    }
 
-    public void setFirstCard(CardHeader firstCard) { this.firstCard = firstCard; }
+    public void setFirstCard(CardHeader firstCard) {
+        this.firstCard = firstCard;
+    }
 
-    public CardHeader getSecondCard() { return secondCard; }
+    public CardHeader getSecondCard() {
+        return secondCard;
+    }
 
-    public void setSecondCard(CardHeader secondCard) { this.secondCard = secondCard; }
+    public void setSecondCard(CardHeader secondCard) {
+        this.secondCard = secondCard;
+    }
 
     /**
      * Returns the stat rows shared by both cards, in display order.
      *
      * @return the rows
      */
-    public List<StatRow> getRows() { return rows; }
+    public List<StatRow> getRows() {
+        return rows;
+    }
 
-    public void setRows(List<StatRow> rows) { this.rows = rows; }
+    public void setRows(List<StatRow> rows) {
+        this.rows = rows;
+    }
 
     /**
      * Returns the error message, or null if the last comparison succeeded.
      *
      * @return the error message or null
      */
-    public String getErrorMessage() { return errorMessage; }
+    public String getErrorMessage() {
+        return errorMessage;
+    }
 
-    public void setErrorMessage(String errorMessage) { this.errorMessage = errorMessage; }
+    public void setErrorMessage(String errorMessage) {
+        this.errorMessage = errorMessage;
+    }
 
     /** The top of a player card: name and a line such as "Los Angeles Lakers · 70 games". */
     public static class CardHeader {
@@ -59,9 +79,13 @@ public class ComparePlayersState {
             this.subtitle = subtitle;
         }
 
-        public String getName() { return name; }
+        public String getName() {
+            return name;
+        }
 
-        public String getSubtitle() { return subtitle; }
+        public String getSubtitle() {
+            return subtitle;
+        }
     }
 
     /** One stat as it appears on both cards. */
@@ -81,16 +105,26 @@ public class ComparePlayersState {
             this.secondHighlighted = secondHighlighted;
         }
 
-        public String getLabel() { return label; }
+        public String getLabel() {
+            return label;
+        }
 
-        public String getFirstValue() { return firstValue; }
+        public String getFirstValue() {
+            return firstValue;
+        }
 
-        public String getSecondValue() { return secondValue; }
+        public String getSecondValue() {
+            return secondValue;
+        }
 
         /** @return true if the first player's value is the better one */
-        public boolean isFirstHighlighted() { return firstHighlighted; }
+        public boolean isFirstHighlighted() {
+            return firstHighlighted;
+        }
 
         /** @return true if the second player's value is the better one */
-        public boolean isSecondHighlighted() { return secondHighlighted; }
+        public boolean isSecondHighlighted() {
+            return secondHighlighted;
+        }
     }
 }

@@ -8,11 +8,11 @@ package entity.predictionDecorators;
  */
 public final class WinProbability {
 
-  static final double SCALE = 7.0;
+    static final double SCALE = 7.0;
 
-  private WinProbability() { }
+    private WinProbability() { }
 
-  public static double fromMargin(double expectedHomeMargin) {
-    return 1.0 / (1.0 + Math.exp(-expectedHomeMargin / SCALE));
-  }
+    public static double fromMargin(double expectedHomeMargin) {
+        return 1.0 / (1.0 + Math.exp(-expectedHomeMargin / SCALE));
+    }
 }

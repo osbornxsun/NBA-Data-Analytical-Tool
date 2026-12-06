@@ -1,14 +1,15 @@
 package view;
 
-import interface_adapter.home.HomeViewModel;
-import interface_adapter.navigation.NavigationController;
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
-import java.awt.BorderLayout;
-import java.awt.FlowLayout;
+
+import interface_adapter.home.HomeViewModel;
+import interface_adapter.navigation.NavigationController;
 
 /**
  * Wraps any use-case view and adds a "Back to Home" button underneath it.

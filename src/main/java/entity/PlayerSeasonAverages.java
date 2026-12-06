@@ -87,14 +87,18 @@ public class PlayerSeasonAverages {
         return new PlayerSeasonAverages(player, teamName, values);
     }
 
-    public Player getPlayer() { return player; }
+    public Player getPlayer() {
+        return player;
+    }
 
     /**
      * Returns the team the player most recently played for this season, or null.
      *
      * @return the team name or null
      */
-    public String getTeamName() { return teamName; }
+    public String getTeamName() {
+        return teamName;
+    }
 
     public int getGamesPlayed() {
         return values.get(Stat.GAMES_PLAYED).intValue();

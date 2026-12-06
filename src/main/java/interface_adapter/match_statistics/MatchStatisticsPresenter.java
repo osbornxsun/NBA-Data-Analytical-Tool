@@ -1,11 +1,11 @@
 package interface_adapter.match_statistics;
 
-import use_case.match_statistics.CompletedGameOutputData;
-import use_case.match_statistics.MatchStatisticsOutputBoundary;
-
 import java.util.List;
 import java.util.Optional;
+
 import entity.BoxScore;
+import use_case.match_statistics.CompletedGameOutputData;
+import use_case.match_statistics.MatchStatisticsOutputBoundary;
 
 /** Converts game-search outcomes into updates for the view. */
 public final class MatchStatisticsPresenter implements MatchStatisticsOutputBoundary {
@@ -17,7 +17,10 @@ public final class MatchStatisticsPresenter implements MatchStatisticsOutputBoun
 
     @Override
     public void prepareSuccessView(List<CompletedGameOutputData> completedGames) {
-        String message = completedGames.isEmpty() ? "No completed games found." : "";
+        String message = "";
+        if (completedGames.isEmpty()) {
+            message = "No completed games found.";
+        }
         viewModel.setResult(completedGames, message);
     }
 
@@ -28,7 +31,10 @@ public final class MatchStatisticsPresenter implements MatchStatisticsOutputBoun
 
     @Override
     public void presentBoxScore(Optional<BoxScore> score) {
-        String message = score.isEmpty() ? "Statistics unavailable for this game." : "";
+        String message = "";
+        if (score.isEmpty()) {
+            message = "Statistics unavailable for this game.";
+        }
         viewModel.setBoxScore(score, message);
     }
 }

@@ -2,7 +2,7 @@ package app;
 
 import javax.swing.JFrame;
 
-/** Entry point */
+/** Launches the NBA Data Analytical Tool. */
 public class Main {
     public static void main(String[] args) {
         final AppBuilder appBuilder = new AppBuilder();

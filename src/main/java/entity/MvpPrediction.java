@@ -7,7 +7,6 @@ import java.util.List;
  * The predicted MVP for the next game between two teams,
  * together with the candidates the MVP was chosen from.
  */
-
 public class MvpPrediction {
     private final String homeTeam;
     private final String awayTeam;
@@ -36,9 +35,23 @@ public class MvpPrediction {
         this.candidates = List.copyOf(candidates);
     }
 
-    public String getHomeTeam() { return homeTeam; }
-    public String getAwayTeam() { return awayTeam; }
-    public LocalDate getGameDate() { return gameDate; }
-    public MvpCandidate getMvp() { return mvp; }
-    public List<MvpCandidate> getCandidates() { return candidates; }
+    public String getHomeTeam() {
+        return homeTeam;
+    }
+
+    public String getAwayTeam() {
+        return awayTeam;
+    }
+
+    public LocalDate getGameDate() {
+        return gameDate;
+    }
+
+    public MvpCandidate getMvp() {
+        return mvp;
+    }
+
+    public List<MvpCandidate> getCandidates() {
+        return candidates;
+    }
 }

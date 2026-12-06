@@ -12,37 +12,43 @@ import java.util.Map;
  */
 public class PredictMatchViewModel {
 
-  public static final String VIEW_NAME = "match prediction";
-  public static final String TITLE_LABEL = "Predict Match Outcome";
-  public static final String PREDICT_BUTTON_LABEL = "Predict";
-  public static final String TEAM_NAME_HINT = "Full team name, e.g. Boston Celtics";
+    public static final String VIEW_NAME = "match prediction";
+    public static final String TITLE_LABEL = "Predict Match Outcome";
+    public static final String PREDICT_BUTTON_LABEL = "Predict";
+    public static final String TEAM_NAME_HINT = "Full team name, e.g. Boston Celtics";
 
-  private final List<PredictMatchViewModelListener> listeners = new ArrayList<>();
-  private final Map<String, String> factorOptions;
-  private PredictMatchState state = new PredictMatchState();
+    private final List<PredictMatchViewModelListener> listeners = new ArrayList<>();
+    private final Map<String, String> factorOptions;
+    private PredictMatchState state = new PredictMatchState();
 
-  /**
-   * @param factorOptions factor key -> checkbox label. Supplied by the app builder,
-   *                      so the view never needs to import the entity enum.
-   *                      Map is made immutable in order to prevent changes down the line.
+    /**
+     * @param factorOptions factor key -> checkbox label. Supplied by the app builder,
+     *                      so the view never needs to import the entity enum.
+     *                      Map is made immutable in order to prevent changes down the line.
    */
-  public PredictMatchViewModel(Map<String, String> factorOptions) {
-    this.factorOptions = Collections.unmodifiableMap(new LinkedHashMap<>(factorOptions));
-  }
-
-  public Map<String, String> getFactorOptions() { return factorOptions; }
-
-  public PredictMatchState getState() { return new PredictMatchState(state); }
-
-  public void setState(PredictMatchState state) { this.state = new PredictMatchState(state); }
-
-  public void addListener(PredictMatchViewModelListener listener) {
-    listeners.add(listener);
-  }
-
-  public void notifyListeners() {
-    for (PredictMatchViewModelListener listener : listeners) {
-      listener.stateChanged();
+    public PredictMatchViewModel(Map<String, String> factorOptions) {
+        this.factorOptions = Collections.unmodifiableMap(new LinkedHashMap<>(factorOptions));
     }
-  }
+
+    public Map<String, String> getFactorOptions() {
+        return factorOptions;
+    }
+
+    public PredictMatchState getState() {
+        return new PredictMatchState(state);
+    }
+
+    public void setState(PredictMatchState state) {
+        this.state = new PredictMatchState(state);
+    }
+
+    public void addListener(PredictMatchViewModelListener listener) {
+        listeners.add(listener);
+    }
+
+    public void notifyListeners() {
+        for (PredictMatchViewModelListener listener : listeners) {
+            listener.stateChanged();
+        }
+    }
 }

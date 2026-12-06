@@ -12,6 +12,8 @@ import entity.predictionDecorators.StatFactor;
 import interface_adapter.ViewManagerModel;
 import interface_adapter.home.HomeViewModel;
 import interface_adapter.navigation.NavigationController;
+import use_case.match_statistics.MatchStatisticsInputBoundary;
+import use_case.match_statistics.MatchStatisticsOutputBoundary;
 import view.HomeView;
 import view.PageWithBackButton;
 import view.ViewManager;
@@ -72,7 +74,7 @@ import java.util.Map;
 
 /**
  * Builds the whole app (Builder pattern), following the CA login example.
- *
+ * <p>
  * TEAM RULES
  *  1. Each use case owns its own fields + addXView() + addXUseCase(). Edit only your block.
  *  2. Main calls addHomeView() FIRST, then ALL addXView(), then ALL addXUseCase().
@@ -81,7 +83,6 @@ import java.util.Map;
  *  4. Use the shared viewManagerModel, navigationController and nbaApi gateway.
  *  *  Each use case gets its own DAO, typed as its own DataAccessInterface.
  *  5. Each ViewModel has a public static final String VIEW_NAME (like LoginViewModel.VIEW_NAME).
- *  6. Use cases 2-5 are commented out so main compiles. Uncomment yours when your classes are merged.
  */
 public class AppBuilder {
     private final JPanel cardPanel = new JPanel();
@@ -263,8 +264,9 @@ public class AppBuilder {
 
     /** Use case 5. */
     public AppBuilder addMatchStatisticsUseCase() {
-        MatchStatisticsPresenter presenter = new MatchStatisticsPresenter(matchStatisticsViewModel);
-        MatchStatisticsInteractor interactor = new MatchStatisticsInteractor(new ApiMatchStatisticsDataAccessObject(nbaApi), presenter);
+        final MatchStatisticsOutputBoundary presenter = new MatchStatisticsPresenter(matchStatisticsViewModel);
+        final MatchStatisticsInputBoundary interactor =
+          new MatchStatisticsInteractor(new ApiMatchStatisticsDataAccessObject(nbaApi), presenter);
         matchStatisticsView.setController(new MatchStatisticsController(interactor));
         return this;
     }
